@@ -707,6 +707,142 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(var
 .abmam{height:34px;width:auto;display:block}
 .crmam{width:min(260px,70%);height:auto;filter:drop-shadow(0 8px 14px rgba(74,10,36,.25))}
 @media (max-width:600px){.abmam{height:30px}}
+/* ===== ticker / banners / credit ===== */
+#ticker{margin:16px 0 0}
+.tk{display:flex;align-items:stretch;border-radius:16px;overflow:hidden;text-decoration:none;background:#fff;border:1px solid #f0d7a8;box-shadow:var(--sh)}
+.tk-h{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:10px 14px;color:#fff;background:linear-gradient(135deg,#e0344f,#9b1b3f);font-family:var(--ml-d);font-weight:800;font-size:14px;position:relative;z-index:1;box-shadow:6px 0 12px rgba(155,27,63,.25)}
+.tk-h svg{width:18px;height:18px;animation:ring2 2.4s ease-in-out infinite;transform-origin:50% 0}
+@keyframes ring2{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(14deg)}85%{transform:rotate(-12deg)}92%{transform:rotate(6deg)}}
+.tk-w{flex:1;overflow:hidden;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk-in{display:inline-flex;white-space:nowrap;animation:tkm var(--dur) linear infinite;will-change:transform}
+.tk:hover .tk-in,.tk:active .tk-in{animation-play-state:paused}
+.tk-g{display:inline-flex;align-items:center}
+.tk-i{padding:0 14px;font-family:var(--ml-d);font-weight:700;font-size:15px;color:#4a0a24}
+.tk-s{color:#d68a00;font-size:12px}
+@keyframes tkm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#cbanners{display:grid;gap:10px;margin-top:12px}
+.cban{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:20px;cursor:pointer;text-align:left;color:#fff;background:linear-gradient(120deg,#7b4bb7,#c2185b 60%,#e8590c);box-shadow:0 14px 28px rgba(194,24,91,.3);position:relative;overflow:hidden;animation:cbg 6s ease-in-out infinite;background-size:200% 100%}
+@keyframes cbg{50%{background-position:100% 0}}
+.cban::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-100%);animation:shine2 3.5s ease-in-out infinite}
+@keyframes shine2{60%,100%{transform:translateX(100%)}}
+.cb-cup{font-size:30px;animation:mkFloat 3s ease-in-out infinite}
+.cb-t{flex:1;min-width:0}
+.cb-t small{display:block;font-family:var(--ml-d);font-weight:700;font-size:12px;opacity:.9}
+.cb-t b{display:block;font-family:var(--ml-d);font-weight:800;font-size:16.5px;line-height:1.25}
+.cb-ph{display:flex}
+.cb-ph img,.cb-ph i{width:36px;height:36px;border-radius:50%;border:2px solid #fff;margin-left:-10px;object-fit:cover;background:#ffd36a;color:#4a0a24;display:grid;place-items:center;font-style:normal;font-weight:800}
+.cban .go{font-size:22px}
+.pubc{display:inline-flex;flex-direction:column;align-items:center;margin:8px 0 4px;padding:6px 26px 8px;position:relative;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.pubc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffe08a,#e8a21d);clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);z-index:-1}
+.pubc .pl{font-family:"Outfit",system-ui,sans-serif;font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6a3d06}
+.pubc b{font-family:"Manjari","Noto Sans Malayalam","Anek Malayalam",sans-serif;font-weight:700;letter-spacing:0;word-spacing:.08em;font-feature-settings:normal;font-kerning:normal;font-size:clamp(18px,5vw,24px);line-height:1.1;color:#5e0d27;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.adminlink{display:block;margin:26px auto 0;padding:8px 16px;border-radius:12px;border:1px dashed #d9b877;background:rgba(255,255,255,.7);font-family:var(--ml-d);font-weight:700;font-size:13.5px;color:var(--muted);cursor:pointer}
+/* ===== notices ===== */
+.nlist{display:grid;gap:12px}
+.nc{display:flex;gap:12px;padding:14px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);border-left:5px solid #e0344f;animation:itIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}
+.nc.old{opacity:.6;border-left-color:#c9c2b3}
+.nb{width:40px;height:40px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#e0344f,#9b1b3f)}
+.nb svg{width:20px;height:20px}
+.nc p{margin:0;font-family:var(--ml-d);font-weight:700;font-size:16px;line-height:1.5}
+.nc small{display:block;margin:4px 0 6px;font-family:var(--ml-d);color:var(--muted);font-size:12.5px}
+/* ===== contests ===== */
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;perspective:1000px}
+.cc{border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);animation:tileIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+.cc-cv{position:relative;height:160px;background:linear-gradient(135deg,var(--c),#4a0a24);display:grid;place-items:center}
+.cc-cv img{width:100%;height:100%;object-fit:cover}
+.cc-ph{font-size:64px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35));animation:mkFloat 4s ease-in-out infinite}
+.cc-cat{position:absolute;left:12px;top:12px;padding:4px 11px;border-radius:99px;background:#fff;color:var(--c);font-family:var(--ml-d);font-weight:800;font-size:12.5px}
+.cc-pub{position:absolute;right:12px;top:12px;padding:4px 11px;border-radius:99px;background:#2e9e48;color:#fff;font-family:var(--ml-d);font-weight:800;font-size:12.5px}
+.cc-bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.cc-bd h3{margin:0;font-family:var(--ml-d);font-weight:800;font-size:19px}
+.cc-bd p{margin:0;font-family:var(--ml-d);font-weight:600;color:var(--ink2);font-size:14.5px}
+.cc-wait{font-family:var(--ml-d);font-weight:700;font-size:13.5px;color:var(--muted);padding:6px 12px;border-radius:10px;background:var(--soft)}
+.wbanner{position:relative;overflow:hidden;border-radius:22px;padding:22px 18px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0,#c2185b,#4a0a24 70%)}
+.wbanner .wk{font-family:var(--ml-d);font-weight:800;color:#ffd36a}
+.wbanner h3{position:relative;margin:6px 0 0;font-family:"Baloo Chettan 2",var(--ml-d);font-weight:800;font-size:clamp(22px,6vw,30px)}
+.wbanner p{position:relative;margin:4px 0 0;font-family:var(--ml-d);font-weight:600;color:#f8dcc0}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
+.wc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);border-top:5px solid var(--c);animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+.wph{position:relative;width:110px;height:110px}
+.wph img,.wph i{width:110px;height:110px;border-radius:50%;object-fit:cover;border:5px solid var(--c);box-shadow:0 10px 20px rgba(0,0,0,.18);display:grid;place-items:center;font-style:normal;font-family:var(--ml-d);font-weight:800;font-size:40px;color:#fff;background:linear-gradient(135deg,#c2185b,#4a0a24);cursor:zoom-in}
+.wmd{position:absolute;right:-4px;bottom:-4px;font-size:32px}
+.wc small{font-family:var(--ml-d);font-weight:800;font-size:12.5px;color:var(--c);filter:brightness(.8)}
+.wc b{font-family:var(--ml-d);font-weight:800;font-size:16px;line-height:1.25}
+.wc span{font-family:var(--ml-d);font-weight:600;font-size:13px;color:var(--muted)}
+/* ===== photos / media ===== */
+.pgrid{columns:3 220px;column-gap:12px}
+.pg{display:block;width:100%;margin:0 0 12px;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#fff;box-shadow:var(--sh);break-inside:avoid;position:relative;transition:transform .3s;animation:tileIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*50ms)}
+.pg:hover{transform:translateY(-4px) rotate(-.5deg)}
+.pg img{width:100%;height:auto;display:block}
+.pg span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-family:var(--ml-d);font-weight:700;font-size:13.5px;text-align:left}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;perspective:900px}
+.mc{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;text-decoration:none;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);transition:transform .3s,box-shadow .3s;border-left:6px solid var(--c);animation:tileIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}
+.mc:hover{transform:translateY(-5px) rotateX(6deg);box-shadow:var(--sh2)}
+.mi2{width:54px;height:54px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;color:#fff;background:var(--c);box-shadow:0 8px 16px color-mix(in srgb,var(--c) 40%,transparent)}
+.mi2 svg{width:30px;height:30px}
+.mc div{flex:1;min-width:0}
+.mc b{display:block;font-family:var(--ml-d);font-weight:800;font-size:17px}
+.mc small{display:block;font-family:var(--ml-d);font-weight:600;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc .go{font-size:20px;color:var(--c)}
+.lbnav{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:30px;font-weight:800;cursor:pointer;display:none}
+#lbp{left:12px}#lbn{right:12px}
+.lb.multi .lbnav{display:block}
+#lbcap{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0;text-align:center;color:#fff;font-family:var(--ml-d);font-weight:700}
+/* ===== admin ===== */
+.adlogin{max-width:420px;margin:30px auto;padding:30px 22px;border-radius:28px;text-align:center;background:#fff;border:1px solid var(--line);box-shadow:var(--sh2)}
+.al-ic{width:72px;height:72px;margin:0 auto;border-radius:22px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#e0344f,#4a0a24);box-shadow:0 14px 26px rgba(155,27,63,.35)}
+.al-ic svg{width:36px;height:36px}
+.adlogin h2{margin:14px 0 2px;font-family:var(--ml-d);font-weight:800}
+.adlogin p{margin:0 0 16px;font-family:var(--ml-d);color:var(--muted)}
+.adlogin form{display:flex;gap:8px}
+.adlogin input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid #d7dcea;font-size:18px;letter-spacing:.3em;text-align:center}
+.aerr{color:var(--red)!important;font-weight:700;margin-top:10px!important}
+.adhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.adhead h2{margin:2px 0 0;font-family:var(--ml-d);font-weight:800;font-size:26px}
+.kick2{font-family:var(--ml-d);font-weight:700;font-size:13px;color:var(--muted)}
+.demo{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#fff4e0;border:1px solid #fde3b5;color:#7a4a00;font-family:var(--ml-d);font-weight:600;font-size:13.5px}
+.asecs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.asecs::-webkit-scrollbar{display:none}
+.asec{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:var(--ml-d);font-weight:700;font-size:13.5px;color:var(--ink2)}
+.asec svg{width:17px;height:17px}
+.asec em{font-style:normal;font-family:var(--en);font-weight:800;font-size:11.5px;padding:1px 7px;border-radius:99px;background:var(--soft)}
+.asec.on{background:linear-gradient(135deg,#9b1b3f,#4a0a24);color:#fff;border-color:transparent}
+.asec.on em{background:rgba(255,255,255,.2)}
+.apanel{border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);padding:16px}
+.aph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.aph h3{margin:0;font-family:var(--ml-d);font-weight:800;font-size:20px}
+.asf{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.asf .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.arow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid var(--line)}
+.arow:first-of-type{border-top:0}
+.athumb{width:54px;height:54px;border-radius:12px;object-fit:cover}
+.atx{flex:1;min-width:0}
+.atx b{display:block;font-family:var(--ml-d);font-weight:700;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.atx small{display:block;font-family:var(--ml-d);font-weight:600;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.abtns{display:flex;gap:4px}
+.ib{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink2)}
+.ib svg{width:16px;height:16px}
+.ib.del{color:var(--red)}
+.awin{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:var(--soft)}
+.awr{display:flex;align-items:center;gap:8px}
+.awr img,.awr i{width:36px;height:36px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-style:normal;font-weight:800;background:#ffd36a;color:#4a0a24}
+.awr span{flex:1;min-width:0}
+.awr b{display:block;font-family:var(--ml-d);font-weight:700;font-size:14px}
+.awr small{display:block;font-family:var(--ml-d);font-size:12px;color:var(--muted)}
+.imgf{display:flex;gap:10px;align-items:center}
+.imgf img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:0 0 auto}
+.imgf>div{flex:1;display:grid;gap:6px;min-width:0}
+.imgf input[type=file]{font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(var(--tabH) + 24px);transform:translate(-50%,20px);opacity:0;z-index:150;padding:10px 18px;border-radius:14px;background:#22030f;color:#fff;font-family:var(--ml-d);font-weight:700;transition:.3s;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.tile[href="#poster"]{grid-column:1/-1}
+.pfbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pfbar span{flex:1;font-family:var(--ml-d);font-weight:800;color:#e0137c}
+.pfwrap{position:relative;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--sh2);height:calc(100dvh - 290px);min-height:480px}
+.pfwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.pfload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:var(--ml-d);font-weight:700;color:var(--muted);z-index:1;pointer-events:none}
+.pfload .spin{width:38px;height:38px;border-radius:50%;border:4px solid #f6d2e4;border-top-color:#e0137c;animation:spn .8s linear infinite}
+@keyframes spn{to{transform:rotate(360deg)}}
 /* footer credit */
 .katf{display:flex;justify-content:center;margin:34px 0 0;padding:0 4px}
 .katf .kin{display:flex;align-items:center;gap:12px;max-width:100%;padding:10px 18px 10px 10px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
@@ -831,7 +967,13 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(var
  <section class="screen" data-s="info"></section>
  <section class="screen" data-s="gallery"></section>
  <section class="screen" data-s="results"></section>
- <footer class="katf" data-se><div class="kin" style="padding:12px 22px"><div class="ktx" style="text-align:center"><small>Created by</small><b>പബ്ലിസിറ്റി കമ്മിറ്റി</b></div></div></footer>
+ <section class="screen" data-s="poster"></section>
+ <section class="screen" data-s="admin"></section>
+ <section class="screen" data-s="media"></section>
+ <section class="screen" data-s="photos"></section>
+ <section class="screen" data-s="contests"></section>
+ <section class="screen" data-s="notices"></section>
+ 
 </main>
 
 <nav class="tabs" data-se id="tabs" aria-label="പ്രധാന മെനു"></nav>
@@ -839,8 +981,12 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(var
 <div class="sheet" data-se id="sheet" hidden><div class="sp" role="dialog" aria-modal="true" id="sheetBody"></div></div>
 <div class="modal" id="modal" data-se hidden><div class="mdl" role="dialog" aria-modal="true" aria-labelledby="mtitle"><h3 id="mtitle"></h3><form id="mform"><div class="fgrid" id="mfields"></div><div class="ferr" id="merr" hidden></div><div class="acts"><button type="button" class="btn ghost" id="mcancel">റദ്ദാക്കുക</button><button type="submit" class="btn pri" id="msave">സേവ് ചെയ്യുക</button></div></form></div></div>
 <div class="modal" id="confirm" data-se hidden><div class="mdl" role="dialog" aria-modal="true"><h3>ഈ വിവരം നീക്കം ചെയ്യട്ടെ?</h3><p id="cmsg" style="margin:0;color:var(--ink2);font-family:var(--ml-d);font-weight:600"></p><div class="acts"><button type="button" class="btn ghost" id="cno">വേണ്ട</button><button type="button" class="btn pri" style="--c:var(--red)" id="cyes">നീക്കം ചെയ്യുക</button></div></div></div>
-<div class="lb" data-se id="lb" hidden><button class="x" id="lbx" aria-label="അടയ്ക്കുക">✕</button><img id="lbimg" alt=""></div>
+<div class="lb" data-se id="lb" hidden><button class="x" id="lbx" aria-label="അടയ്ക്കുക">✕</button><button class="lbnav" id="lbp" aria-label="മുമ്പത്തേത്">‹</button><img id="lbimg" alt=""><button class="lbnav" id="lbn" aria-label="അടുത്തത്">›</button><p id="lbcap"></p></div>
 
+<script data-se>
+/* ===== ക്രമീകരണം: Google Apps Script വെബ് ആപ്പ് URL താഴെ ഉദ്ധരണിക്കുള്ളിൽ ചേർക്കുക ===== */
+window.KX_API_URL = window.KX_API_URL || "https://script.google.com/macros/s/AKfycbx0LSeDIgjWCJZVviLPYS59Z7CCqtr34qX1jOWwhe26KEyESkUzbLKOGzZw57n4wj4/exec";
+</script>
 <script data-se>
 /* make sure the phone uses device width (some hosts drop the head) */
 (function(){try{if(!document.head.querySelector('meta[name="viewport"]')){const m=document.createElement('meta');m.name='viewport';m.content='width=device-width,initial-scale=1,viewport-fit=cover';document.head.appendChild(m)}}catch(_){}})();
@@ -911,6 +1057,12 @@ I.pen=sv('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>');
 I.brush=sv('<path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L11 15.8 8.2 13zM7 14c-2 0-3 1.5-3 3 0 1.2-.5 2.3-2 3 4 1 8-.5 8-4z"/>');
 I.mask=sv('<path d="M4 4h16v7a8 8 0 0 1-16 0z"/><path d="M8 9h.01M16 9h.01M9 14c1.5 1 4.5 1 6 0"/>');
 I.trophy=sv('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>');
+I.bell=sv('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>');
+I.camera=sv('<path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>');
+I.tv=sv('<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M17 2l-5 5-5-5"/>');
+I.lock=sv('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>');
+I.up=sv('<path d="M12 19V5M5 12l7-7 7 7"/>');
+I.down2=sv('<path d="M12 5v14M19 12l-7 7-7-7"/>');
 I.stage=sv('<path d="M3 21V8l9-5 9 5v13M3 21h18M8 21v-6h8v6M3 8h18"/>');
 
 /* ---------- categories ---------- */
@@ -938,7 +1090,7 @@ function catOf(n){
 
 /* ---------- venues ---------- */
 const CH='Govt Girls Higher Secondary School Cotton Hill Thiruvananthapuram';
-const V=[
+const V_DEF=[
  {id:'rv',no:'★',n:'രാജ രവിവർമ്മ വേദി',bl:'GGHSS കോട്ടൺഹിൽ · റൂം 1–12',short:'രാജ രവിവർമ്മ',q:CH,c:'#9b1b3f',note:'രചനാ മത്സരങ്ങൾ, ചിത്രരചന, ക്വിസ് — 12 ക്ലാസ് മുറികളിൽ (നവംബർ 30)'},
  {id:'v1',no:'1',n:'സൂര്യ കൃഷ്ണമൂർത്തി വേദി',bl:'Cottonhill Main Hall',short:'വേദി 1',q:CH,c:'#d6177a'},
  {id:'v2',no:'2',n:'മടവൂർ വാസുദേവൻ നായർ വേദി',bl:'UP Ground',short:'വേദി 2',q:CH,c:'#e8590c'},
@@ -955,7 +1107,9 @@ const V=[
  {id:'v13',no:'13',n:'സുഗതകുമാരി വേദി',bl:'Office Building',short:'വേദി 13',q:CH,c:'#ad1457'},
  {id:'v14',no:'14',n:'വേദി 14',bl:'പൂജപ്പുര ഗ്രൗണ്ട്',short:'വേദി 14',q:'Poojappura Ground Thiruvananthapuram',c:'#1565c0'}
 ];
-const VB={};V.forEach(v=>VB[v.id]=v);
+const V=[],VB={};
+function setVenues(list){V.length=0;(list||[]).forEach(x=>{if(!x.id)x.id=x.uid||('x'+Math.random().toString(36).slice(2,8));if(!x.uid)x.uid=x.id;V.push(x)});for(const k in VB)delete VB[k];V.forEach(v=>VB[v.id]=v)}
+setVenues(JSON.parse(JSON.stringify(V_DEF)));
 const H=[
  {id:'gh',n:'General Hospital',ml:'ജനറൽ ആശുപത്രി, തിരുവനന്തപുരം',type:'സർക്കാർ · 24×7',addr:'റെഡ് ക്രോസ് റോഡ്, വഞ്ചിയൂർ, തിരുവനന്തപുരം 695035',q:'General Hospital Thiruvananthapuram',ph:[['04712303870','ആശുപത്രി'],['04712307874','ആശുപത്രി']],c:'#e53935'},
  {id:'wc',n:'Women & Children Hospital',ml:'സ്ത്രീകളുടെയും കുട്ടികളുടെയും ആശുപത്രി, തൈക്കാട്',type:'സർക്കാർ',addr:'തൈക്കാട്, തിരുവനന്തപുരം',q:'Women and Children Hospital Thycaud Thiruvananthapuram',ph:[['04712323442','ആശുപത്രി']],c:'#d6177a'},
@@ -1051,8 +1205,10 @@ const DAYS=[[30,'തിങ്കൾ','Mon','#c2185b','ഒന്നാം ദി�
 const DB_={};DAYS.forEach(d=>DB_[d[0]]=d);
 const dML=d=>(d===30?'നവംബർ':'ഡിസംബർ')+' '+d;
 const dEN=d=>(d===30?'NOV':'DEC')+' '+d;
-const ITEMS=[];
-for(const d in S)S[d].forEach(([v,sub,its])=>its.forEach(([t,n])=>ITEMS.push({id:ITEMS.length,d:+d,v,sub,t,n,m:catOf(n),st:/അറബിക് കലോത്സവം/.test(sub)?'ar':/സംസ്കൃതോത്സവം/.test(sub)?'sk':''})));
+const ITEMS=[],ITEMS_DEF=[];
+for(const d in S)S[d].forEach(([v,sub,its])=>its.forEach(([t,n])=>ITEMS_DEF.push({uid:'s'+ITEMS_DEF.length,d:+d,v,sub,t,n})));
+function setItems(list){ITEMS.length=0;(list||[]).forEach(x=>{const sub=x.sub||'';ITEMS.push({uid:x.uid,id:ITEMS.length,d:+x.d,v:x.v,sub,t:x.t||'',n:x.n||'',m:catOf(x.n||''),st:/അറബിക് കലോത്സവം/.test(sub)?'ar':/സംസ്കൃതോത്സവം/.test(sub)?'sk':''})})}
+setItems(ITEMS_DEF);
 const tval=t=>{if(!t)return 2400;const m=t.match(/(\d+)\.(\d+)\s*(AM|PM)/);if(!m)return 2399;let h=+m[1];if(m[3]==='PM'&&h<12)h+=12;return h*100+ +m[2]};
 const lvRe=/\b(UP|HSS|HS)\b/g;
 const levels=n=>{const s=new Set();(n.match(lvRe)||[]).forEach(x=>s.add(x));return s};
@@ -1068,6 +1224,12 @@ const SCR={
  schedule:{t:'മത്സര സമയക്രമം',s:'ദിവസം തിരഞ്ഞെടുക്കുക · ഇനത്തിൽ തൊട്ടാൽ വിവരം'},
  venues:{t:'വേദികൾ',s:'14 വേദികൾ + രചനാ മുറികൾ'},
  map:{t:'3D വേദി മാപ്പ്',s:'വേദികളിൽ ഇപ്പോൾ എന്ത്'},
+ notices:{t:'അറിയിപ്പുകൾ',s:'ഏറ്റവും പുതിയ വിവരങ്ങൾ'},
+ contests:{t:'മത്സരങ്ങൾ',s:'വിദ്യാർത്ഥികൾ · രക്ഷിതാക്കൾ · പൊതുജനം'},
+ photos:{t:'ഫോട്ടോ ഗ്യാലറി',s:'കലോത്സവ ചിത്രങ്ങൾ'},
+ media:{t:'മീഡിയ',s:'ചാനലുകൾ · ലൈവ് · ലിങ്കുകൾ'},
+ poster:{t:'വിജയികളുടെ പോസ്റ്റർ',s:'പോസ്റ്റർ തയ്യാറാക്കാം'},
+ admin:{t:'അഡ്മിൻ പോർട്ടൽ',s:'വിവരങ്ങൾ ചേർക്കാനും മാറ്റാനും'},
  vehicles:{t:'വാഹനങ്ങൾ',s:'ഗതാഗത സഹായ കേന്ദ്രം · കലാ മാമാങ്കം'},
  stay:{t:'താമസ സൗകര്യം',s:'താമസ കേന്ദ്രങ്ങൾ'},
  hospitals:{t:'ആശുപത്രികൾ',s:'അടിയന്തര സഹായം · തിരുവനന്തപുരം'},
@@ -1075,18 +1237,23 @@ const SCR={
  results:{t:'മത്സരഫലങ്ങൾ',s:'തിരുവനന്തപുരം റവന്യൂ ജില്ല · 2026-27'},
  gallery:{t:'ബ്രോഷർ',s:'മത്സര സമയക്രമം — ഔദ്യോഗിക പേജുകൾ'}
 };
-const ORDER=['home','schedule','venues','map','vehicles','info','gallery','results'];
+const ORDER=['home','notices','contests','schedule','venues','photos','media','map','vehicles','info','gallery','poster','results','admin'];
 const scr=n=>$(`.screen[data-s="${n}"]`);
 const head=(c,ic,en,ml,p)=>`<div class="sh" style="--c:${c}"><div class="t"><span class="num">${ic}</span><h2><span>${en}</span>${ml}</h2></div>${p?`<p>${p}</p>`:''}</div>`;
 
 /* ----- HOME ----- */
-const TILES=[
+const TILES=()=>[
+ ['notices','അറിയിപ്പുകൾ','ഏറ്റവും പുതിയ വിവരങ്ങൾ','#e0344f',I.bell,(ST.notices||[]).filter(x=>x.on!=='no').length||'0'],
+ ['contests','മത്സരങ്ങൾ','റീൽസ് · ക്വിസ് · വിജയികൾ','#7b4bb7',I.trophy,(ST.contests||[]).length||'★'],
  ['schedule','സമയക്രമം','5 ദിവസം · എല്ലാ ഇനങ്ങളും','#c2185b',I.cal,ITEMS.length],
- ['venues','വേദികൾ','വഴി · Google Maps','#e8590c',I.stage,'15'],
+ ['venues','വേദികൾ','വഴി · Google Maps','#e8590c',I.stage,V.length],
+ ['photos','ഫോട്ടോ ഗ്യാലറി','കലോത്സവ ചിത്രങ്ങൾ','#00897b',I.camera,(ST.photos||[]).length||'📷'],
+ ['media','മീഡിയ','ചാനലുകൾ · ലൈവ്','#1565c0',I.tv,(ST.media||[]).length||'📺'],
  ['vehicles','വാഹനങ്ങൾ','ബസ് · ഓട്ടോ · ഫോൺ','#d68a00',I.auto,'🚌'],
  ['map','3D മാപ്പ്','ഇപ്പോൾ ഏത് വേദിയിൽ എന്ത്','#0e9aa0',I.map3,'3D'],
- ['info','നിർദ്ദേശങ്ങൾ','സംഘാടകർ · പൊതുനിർദ്ദേശം','#9b1b3f',I.flag,'4'],
+ ['info','നിർദ്ദേശങ്ങൾ','സംഘാടകർ · പൊതുനിർദ്ദേശം','#9b1b3f',I.flag,(ST.guides||[]).length],
  ['gallery','ബ്രോഷർ','ഔദ്യോഗിക പേജുകൾ','#2f5fb3',I.img,'7'],
+ ['poster','വിജയികളുടെ പോസ്റ്റർ','വിജയിയുടെ ഫോട്ടോ ചേർത്ത് പോസ്റ്റർ തയ്യാറാക്കാം','#e0137c',I.img,'🎨'],
  ['results','മത്സരഫലങ്ങൾ','തിരുവനന്തപുരം ജില്ല · തത്സമയ ഫലം','#d68a00',I.trophy,'🏆']
 ];
 function renderHome(){
@@ -1103,7 +1270,7 @@ function renderHome(){
   <div class="stage">
    <div class="mk"><svg viewBox="0 0 64 64" class="semark" aria-hidden="true"><defs><linearGradient id="kmA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0344f"/><stop offset=".55" stop-color="#9b1b3f"/><stop offset="1" stop-color="#4a0a24"/></linearGradient><linearGradient id="kmB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0a020"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#kmA)"/><path d="M19 2h26a17 17 0 0 1 17 17v4C44 14 22 14 2 26v-7A17 17 0 0 1 19 2z" fill="#fff" opacity=".1"/><g class="orb"><g fill="none" stroke="url(#kmB)" stroke-width="1.4" opacity=".55"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="20" stroke-dasharray="3 4"/></g><circle cx="32" cy="8" r="2.6" fill="#ffe08a"/></g><path d="M32 44c-7-2-11-7-11-13 4 2 7 5 11 9 4-4 7-7 11-9 0 6-4 11-11 13z" fill="url(#kmB)"/><path d="M32 40c-2.5-4-3-9 0-15 3 6 2.5 11 0 15z" fill="#fff"/><path d="M24 49h16" stroke="url(#kmB)" stroke-width="3.2" stroke-linecap="round"/></svg></div>
    <h1 class="wmimg"><img src="${IMG.mam}" alt="കലാ മാമാങ്കം"></h1>
-   <svg class="swoosh" viewBox="0 0 360 22" fill="none" aria-hidden="true"><path d="M6 16 C90 2 220 2 354 10" stroke="#ffb02e" stroke-width="4" stroke-linecap="round"/></svg>
+   <div class="pubc"><span class="pl">Created by</span><b>പബ്ലിസിറ്റി കമ്മിറ്റി</b></div>
    <div class="tline"><div class="lgc"><img src="${IMG.logo}" alt="കലോത്സവം ലോഗോ"></div><div class="tcol"><p class="k">തിരുവനന്തപുരം റവന്യൂ ജില്ല</p><h2><span class="nw">കലോത്സവം</span> <span class="yr">2026-27</span></h2><p class="k2">കേരള സ്കൂൾ കലോത്സവം</p></div></div>
    <div class="meta"><span>📅 നവംബർ <b>30</b> – ഡിസംബർ <b>4</b></span><span>📍 ഗവ. ഗേൾസ് HSS, കോട്ടൺഹിൽ</span></div>
    <button type="button" class="cdbox" id="cd"></button>
@@ -1112,16 +1279,19 @@ function renderHome(){
   <button type="button" class="down" data-scroll="daystrip" aria-label="താഴേക്ക്"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
  </section>
  <div class="daystrip">${DAYS.map(([d,w,e,c])=>`<button type="button" class="dcube${d===TODAY?' today':''}" style="--c:${c}" data-day="${d}"><b>${d}</b><span>${d===30?'നവം':'ഡിസം'} · ${w}</span><small>${ITEMS.filter(x=>x.d===d).length} ഇനം</small></button>`).join('')}</div>
+ <div id="ticker"></div>
+ <div id="cbanners"></div>
  <div class="kasavu" aria-hidden="true"></div>
  <a class="notice" href="#info"><span class="seal">🎭</span><div><b>മത്സരാർത്ഥികൾ നിർദ്ദേശിച്ച സമയത്ത് വേദിയിലെത്തണം</b><small>ഒന്നിലധികം വേദികളിൽ പങ്കെടുക്കുന്നവർ സ്റ്റേജ് മാനേജരെ മുൻകൂട്ടി അറിയിക്കുക</small></div><span class="go">›</span></a>
- <div class="tiles">${TILES.map(([h,t,s,c,ic,n],i)=>`<a class="tile" href="#${h}" style="--c:${c};--i:${i}"><span class="face"></span><span class="shine"></span><span class="ic3">${ic}</span><span class="cnt">${n}</span><span class="tlab"><b>${t}</b><small>${s}</small></span></a>`).join('')}</div>
+ <div class="tiles">${TILES().map(([h,t,s,c,ic,n],i)=>`<a class="tile" href="#${h}" style="--c:${c};--i:${i}"><span class="face"></span><span class="shine"></span><span class="ic3">${ic}</span><span class="cnt">${n}</span><span class="tlab"><b>${t}</b><small>${s}</small></span></a>`).join('')}</div>
  <div class="emerg">
   <a class="em" href="tel:108" style="--c:#e53935"><span class="ei">${I.siren}</span><div><b>ആംബുലൻസ്</b><span>108</span></div></a>
   <a class="em" href="tel:9496278422" style="--c:#9b1b3f"><span class="ei">${I.phone}</span><div><b>പ്രോഗ്രാം കൺവീനർ</b><span>94962 78422</span></div></a>
   <a class="em" href="tel:112" style="--c:#2f5fb3"><span class="ei">${I.shield}</span><div><b>എമർജൻസി ഹെൽപ്‌ലൈൻ</b><span>112</span></div></a>
  </div>
+ <button type="button" class="adminlink" data-go="admin">🔐 അഡ്മിൻ പോർട്ടൽ</button>
  <div class="credit"><svg viewBox="0 0 64 64" class="semark" aria-hidden="true"><defs><linearGradient id="kmA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0344f"/><stop offset=".55" stop-color="#9b1b3f"/><stop offset="1" stop-color="#4a0a24"/></linearGradient><linearGradient id="kmB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0a020"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#kmA)"/><path d="M19 2h26a17 17 0 0 1 17 17v4C44 14 22 14 2 26v-7A17 17 0 0 1 19 2z" fill="#fff" opacity=".1"/><g class="orb"><g fill="none" stroke="url(#kmB)" stroke-width="1.4" opacity=".55"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="20" stroke-dasharray="3 4"/></g><circle cx="32" cy="8" r="2.6" fill="#ffe08a"/></g><path d="M32 44c-7-2-11-7-11-13 4 2 7 5 11 9 4-4 7-7 11-9 0 6-4 11-11 13z" fill="url(#kmB)"/><path d="M32 40c-2.5-4-3-9 0-15 3 6 2.5 11 0 15z" fill="#fff"/><path d="M24 49h16" stroke="url(#kmB)" stroke-width="3.2" stroke-linecap="round"/></svg><img class="crmam" src="${IMG.mam}" alt="കലാ മാമാങ്കം"><span>തിരുവനന്തപുരം റവന്യൂ ജില്ല സ്കൂൾ കലോത്സവം 2026-27 · ഗവ. ഗേൾസ് HSS, കോട്ടൺഹിൽ</span></div>`;
- bindTiles();
+ renderTicker();renderBanners();bindTiles();
 }
 function fitTitle(){const h=document.querySelector('.hx .tline h2'),w=h&&h.querySelector('.nw');if(!h||!w)return;h.style.fontSize='';const avail=h.parentElement.clientWidth-4;let fs=parseFloat(getComputedStyle(h).fontSize);let n=0;while(w.scrollWidth>avail&&fs>14&&n++<40){fs-=1;h.style.fontSize=fs+'px'}}
 addEventListener('resize',fitTitle);try{document.fonts&&document.fonts.ready.then(fitTitle)}catch(_){}
@@ -1160,7 +1330,7 @@ function tick(){
   <div class="cdfoot"><span>📍 ഗവ. ഗേൾസ് HSS, കോട്ടൺഹിൽ</span><em>ആദ്യ ദിനം ›</em></div>`}
  cd.querySelectorAll('.cdg b').forEach((b,i)=>{if(b.textContent!==v[i]){b.textContent=v[i];b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip')}});
 }
-const itemBtn=(x,i)=>`<button type="button" class="it" data-it="${x.id}" style="--c:${M[x.m].c};--i:${i||0}"><span class="mi">${M[x.m].s}</span><span class="tx"><b>${esc(x.n)}${stTag(x)}</b><small>${x.t} · ${VB[x.v].short}${x.sub&&!x.st?' · '+esc(x.sub):''}</small></span><span class="ch">›</span></button>`;
+const itemBtn=(x,i)=>`<button type="button" class="it" data-it="${x.id}" style="--c:${M[x.m].c};--i:${i||0}"><span class="mi">${M[x.m].s}</span><span class="tx"><b>${esc(x.n)}${stTag(x)}</b><small>${x.t} · ${(VB[x.v]||{short:'—'}).short}${x.sub&&!x.st?' · '+esc(x.sub):''}</small></span><span class="ch">›</span></button>`;
 function openToday(){
  const T=todayInfo();if(!T){go('schedule');return}
  const D=DB_[T.day];
@@ -1206,7 +1376,7 @@ function lvOk(x){if(lf==='ALL')return true;if(lf==='AR')return x.st==='ar'||/അ
 function renderDay(){
  $$('.day').forEach(b=>b.setAttribute('aria-selected',+b.dataset.d===curDay));
  const D=DB_[curDay];const all=ITEMS.filter(x=>x.d===curDay);
- const L=all.filter(x=>(mf==='ALL'||x.m===mf)&&lvOk(x)&&(!sq||x.n.includes(sq)||(x.sub||'').includes(sq)||VB[x.v].n.includes(sq)));
+ const L=all.filter(x=>(mf==='ALL'||x.m===mf)&&lvOk(x)&&(!sq||x.n.includes(sq)||(x.sub||'').includes(sq)||(VB[x.v]||{n:''}).n.includes(sq)));
  const dh=$('#dayhero');dh.style.setProperty('--c',D[3]);
  const venues=[...new Set(all.map(x=>x.v))].length;
  dh.innerHTML=`<span class="big">${curDay}</span><div><h3>2026 ${dML(curDay)} · ${D[1]}</h3><p>${D[4]} · ${all.length} ഇനങ്ങൾ · ${venues} വേദികൾ${curDay===TODAY?' · ഇന്ന്':''}</p></div>`;
@@ -1269,7 +1439,7 @@ function buildMap(){
  const plane=$('#plane'),scene=$('#scene'),wrap=$('#scwrap'),info=$('#minfo');
  const X=v=>(v/1600*100).toFixed(2)+'%',Y=v=>(v/1000*100).toFixed(2)+'%';
  const XY={v3:[260,280],rv:[520,280],v1:[780,280],v2:[1060,280],v4:[260,560],v5:[520,560],v6:[780,560],v11:[1060,560],v8:[260,840],v7:[520,840],v10:[780,840],v12:[990,840],v13:[1170,840],v9:[1420,300],v14:[1420,720]};
- const PTS={};V.forEach(v=>PTS[v.id]={...v,xy:XY[v.id]});
+ const FB=[[1420,520],[1300,950],[1500,950],[140,950],[1540,150],[100,500]];let fbi=0;const PTS={};V.forEach(v=>PTS[v.id]={...v,xy:XY[v.id]||FB[(fbi++)%FB.length]});
  const mix=(c,p)=>`color-mix(in srgb,${c} ${p}%,#fff)`;
  const block=(x,y,w,d,h,c,txt)=>`<div class="bk" style="--x:${X(x)};--y:${Y(y)};--w:${X(w)};--d:${Y(d)};--h:calc(var(--u)*${h});--roof:${c};--wall:${mix(c,55)};--side:${mix(c,35)}"><div class="f bkf"></div><div class="f lf"></div><div class="f fr"></div><div class="f sd"></div><div class="f tp"><b style="color:#fff;font-family:Outfit;font-weight:900;font-size:calc(var(--u)*34)">${txt}</b></div></div>`;
  let o=`<div class="ground"><svg viewBox="0 0 1600 1000" preserveAspectRatio="none">
@@ -1340,33 +1510,16 @@ function renderVehicles(){
    <li style="--c:var(--orange)"><span>ടീം മാനേജർമാർ മത്സരാർത്ഥികളെ <b>നിർദ്ദേശിച്ച സമയത്തിനുള്ളിൽ</b> വേദിയിലെത്തിക്കാൻ ശ്രദ്ധിക്കണം.</span></li>
   </ol></div>
  </div>
- <h3 class="sub-h">🚐 വാഹനങ്ങൾ (തത്സമയം)</h3>
- <div class="edbar"><button type="button" class="btn pri" style="--c:var(--orange)" data-add="vehicles" hidden>${I.plus}വാഹനം ചേർക്കുക</button><input class="search" id="vq" type="search" placeholder="റൂട്ട് / പേര് / സ്ഥലം തിരയുക" aria-label="വാഹനം തിരയുക"><span class="status" id="vstat">വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു…</span></div>
+ <h3 class="sub-h">🛺 ഓട്ടോ · വാഹനങ്ങൾ</h3>
+ <div class="edbar"><input class="search" id="vq" type="search" placeholder="പേര് / നമ്പർ / സ്ഥലം തിരയുക" aria-label="വാഹനം തിരയുക"></div>
  <div class="tgrid" id="vlist"></div>
  <h3 class="sub-h" id="chead">ഹെൽപ്പ് ഡെസ്ക് നമ്പറുകൾ</h3>
- <div class="edbar"><button type="button" class="btn ghost sm" data-add="contacts" hidden>${I.plus}അംഗത്തെ ചേർക്കുക</button></div>
  <div class="contacts" id="cgrid"></div>`;
  $('#vq').addEventListener('input',e=>{vq=e.target.value.trim();renderVList()});
- renderVList();renderContacts();setEditUI();countUp();
+ renderVList();renderContacts();countUp();
 }
 function countUp(){$$('.cmd .st b').forEach(b=>{const T=+b.dataset.n;const st=performance.now();const f=t=>{const p=Math.min(1,(t-st)/900);b.textContent=Math.round(T*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 setInterval(()=>{const c=$('#cclock');if(!c||!c.offsetParent)return;c.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour12:false})},1000);
-
-/* ----- STAY ----- */
-function renderStay(){
- scr('stay').innerHTML=`${head('#6b3fa0',I.bed,'Accommodation','താമസ സൗകര്യം','താമസ കേന്ദ്രങ്ങളുടെ വിവരങ്ങൾ കമ്മിറ്റി ഇവിടെ ചേർക്കും.')}
- <div class="edbar"><button type="button" class="btn pri" style="--c:#6b3fa0" data-add="stays" hidden>${I.plus}താമസ കേന്ദ്രം ചേർക്കുക</button><input class="search" id="sq2" type="search" placeholder="ജില്ല / സ്കൂൾ / ഉപജില്ല തിരയുക" aria-label="താമസ കേന്ദ്രം തിരയുക"></div>
- <div class="tgrid" id="slist"></div>`;
- $('#sq2').addEventListener('input',e=>{stq=e.target.value.trim();renderSList()});
- renderSList();setEditUI();
-}
-let stq='';
-const SCAT={girls:['പെൺകുട്ടികൾ','#d6177a'],boys:['ആൺകുട്ടികൾ','#2f5fb3'],mixed:['എല്ലാവർക്കും','#6b3fa0'],other:['മറ്റുള്ളവ','#46506e']};
-function renderSList(){
- const el=$('#slist');if(!el)return;
- const L=DATA.stays.filter(x=>!stq||JSON.stringify(x).includes(stq));
- el.innerHTML=L.length?L.map(x=>{const c=SCAT[x.cat]||SCAT.other;return `<article class="st-card" style="--c:${c[1]}">${edBtns('stays',x.id)}<span class="cat">${c[0]}</span><h4>${esc(x.name)}</h4>${x.for?`<div class="meta"><span>${I.users}${esc(x.for)}</span></div>`:''}${x.place?`<div class="meta"><span>${I.pin}${esc(x.place)}</span></div>`:''}${x.note?`<div style="font-family:var(--ml-d);font-weight:600;color:var(--ink2);font-size:14.5px">${esc(x.note)}</div>`:''}<div class="callrow">${x.person?`<span class="ph">${esc(x.person)}${x.phone?' · '+esc(fmt(x.phone)):''}</span>`:''}${callBtns(x.phone)}<a class="btn ghost sm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((x.name||'')+' Thiruvananthapuram')}" target="_blank" rel="noopener">${I.nav}</a></div></article>`}).join(''):`<div class="empty" style="grid-column:1/-1">${stq?'ഈ തിരച്ചിലിന് ഫലമില്ല':'താമസ കേന്ദ്രങ്ങളുടെ വിവരങ്ങൾ ഉടൻ ചേർക്കും. പ്രോഗ്രാം കമ്മിറ്റി കൺവീനറുമായി ബന്ധപ്പെടാം: <a href="tel:9496278422" style="color:var(--blue)">94962 78422</a>'}</div>`;
-}
 
 /* ----- HOSPITALS ----- */
 const HOSP_SVG=c=>`<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><defs><linearGradient id="sky${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="#fff6ea"/></linearGradient></defs><rect width="400" height="220" fill="url(#sky${c.slice(1)})"/><circle cx="330" cy="50" r="22" fill="#fff6c2"/><path d="M0 170 Q100 150 200 165 T400 160 V220 H0Z" fill="#cfe3b8"/><g transform="translate(70 60)"><rect x="0" y="40" width="260" height="100" fill="#fbf7ef" stroke="#cbbfa8" stroke-width="2"/><rect x="90" y="0" width="80" height="140" fill="#fff" stroke="#cbbfa8" stroke-width="2"/><rect x="112" y="14" width="36" height="36" rx="4" fill="${c}"/><path d="M130 20v24M118 32h24" stroke="#fff" stroke-width="7"/>${[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${12+k*18}" y="${54+r*26}" width="10" height="14" fill="#9cc0e0"/><rect x="${184+k*18}" y="${54+r*26}" width="10" height="14" fill="#9cc0e0"/>`).join('')).join('')}<rect x="112" y="100" width="36" height="40" fill="#9cc0e0"/><rect x="0" y="36" width="260" height="6" fill="${c}"/></g><rect x="0" y="196" width="400" height="24" fill="#5b6070"/></svg>`;
@@ -1388,12 +1541,13 @@ function renderHospitals(){
 }
 
 /* ----- INFO ----- */
-const ORGS=[['ആർ. ബിജു','ജനറൽ കൺവീനർ','ഡെപ്യൂട്ടി ഡയറക്ടർ ഓഫ് എഡ്യൂക്കേഷൻ, തിരുവനന്തപുരം',['9447592231']],['അഡ്വ. ജി. സ്റ്റീഫൻ','ചെയർമാൻ','പ്രോഗ്രാം കമ്മിറ്റി',[]],['ഗ്രീഷ്മ വി.','ജോയിന്റ് കൺവീനർ','പ്രിൻസിപ്പൽ, ഗവ. ഗേൾസ് HSS കോട്ടൺഹിൽ',['9496748697']],['ആർ. ഷിബു','കൺവീനർ','പ്രോഗ്രാം കമ്മിറ്റി',['9496278422','9446756905']]];
+const ORG_DEF=[['ആർ. ബിജു','ജനറൽ കൺവീനർ','ഡെപ്യൂട്ടി ഡയറക്ടർ ഓഫ് എഡ്യൂക്കേഷൻ, തിരുവനന്തപുരം','9447592231',''],['അഡ്വ. ജി. സ്റ്റീഫൻ','ചെയർമാൻ','പ്രോഗ്രാം കമ്മിറ്റി','',''],['ഗ്രീഷ്മ വി.','ജോയിന്റ് കൺവീനർ','പ്രിൻസിപ്പൽ, ഗവ. ഗേൾസ് HSS കോട്ടൺഹിൽ','9496748697',''],['ആർ. ഷിബു','കൺവീനർ','പ്രോഗ്രാം കമ്മിറ്റി','9496278422','9446756905']].map(([name,role,desc,phone,phone2],i)=>({uid:'o'+i,name,role,desc,phone,phone2}));
+const G_DEF=['മത്സരങ്ങൾ പൊതുവിദ്യാഭ്യാസ വകുപ്പ് പ്രസിദ്ധീകരിച്ചിട്ടുള്ള കലോത്സവ മാനുവൽ പ്രകാരമായിരിക്കും നടക്കുക.','മത്സരസമയം, വേദി എന്നിവയിൽ മാറ്റം വരുത്താൻ പ്രോഗ്രാം കമ്മിറ്റിക്ക് അധികാരം ഉണ്ടായിരിക്കും.','നിർദ്ദേശിക്കപ്പെട്ട സമയത്തുതന്നെ മത്സരാർത്ഥികളെ വേദിയിലെത്തിക്കാൻ ടീം മാനേജർമാർ പ്രത്യേകം ശ്രദ്ധിക്കണം.','ഒരു കുട്ടി ഒന്നിലധികം വേദികളിൽ ഒരേസമയം പങ്കെടുക്കേണ്ടി വരുന്നുണ്ടെങ്കിൽ ആ വിവരം ബന്ധപ്പെട്ട സ്റ്റേജ് മാനേജരെ മുൻകൂട്ടി അറിയിക്കേണ്ടതാണ്.'].map((text,i)=>({uid:'g'+i,text}));
 function renderInfo(){
  scr('info').innerHTML=`${head('#9b1b3f',I.flag,'General Instructions','പൊതുനിർദ്ദേശങ്ങൾ')}
- <ol class="gl">${['മത്സരങ്ങൾ പൊതുവിദ്യാഭ്യാസ വകുപ്പ് പ്രസിദ്ധീകരിച്ചിട്ടുള്ള കലോത്സവ മാനുവൽ പ്രകാരമായിരിക്കും നടക്കുക.','മത്സരസമയം, വേദി എന്നിവയിൽ മാറ്റം വരുത്താൻ പ്രോഗ്രാം കമ്മിറ്റിക്ക് അധികാരം ഉണ്ടായിരിക്കും.','നിർദ്ദേശിക്കപ്പെട്ട സമയത്തുതന്നെ മത്സരാർത്ഥികളെ വേദിയിലെത്തിക്കാൻ ടീം മാനേജർമാർ പ്രത്യേകം ശ്രദ്ധിക്കണം.','ഒരു കുട്ടി ഒന്നിലധികം വേദികളിൽ ഒരേസമയം പങ്കെടുക്കേണ്ടി വരുന്നുണ്ടെങ്കിൽ ആ വിവരം ബന്ധപ്പെട്ട സ്റ്റേജ് മാനേജരെ മുൻകൂട്ടി അറിയിക്കേണ്ടതാണ്.'].map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ol>
+ <ol class="gl">${(ST.guides||[]).map(g=>g.text).map((t,i)=>`<li><i>${i+1}</i><span>${esc(t)}</span></li>`).join('')}</ol>
  <h3 class="sub-h">പ്രോഗ്രാം കമ്മിറ്റി</h3>
- <div class="org">${ORGS.map(([n,r,d,ps])=>`<div class="person"><b>${n}</b><span>${r}</span><small>${d}</small>${ps.map(p=>`<a href="tel:${p}">${fmt(p)}</a>`).join('<br>')}</div>`).join('')}</div>
+ <div class="org">${(ST.orgs||[]).map(o=>`<div class="person"><b>${esc(o.name)}</b><span>${esc(o.role||'')}</span><small>${esc(o.desc||'')}</small>${[o.phone,o.phone2].filter(Boolean).map(p=>`<a href="tel:${digits(p)}">${fmt(p)}</a>`).join('<br>')}</div>`).join('')}</div>
  <h3 class="sub-h">സംഘാടനം</h3>
  <div class="ig-box" style="--c:#9b1b3f"><h4>കേരള സർക്കാർ · പൊതുവിദ്യാഭ്യാസ വകുപ്പ്</h4><p>തിരുവനന്തപുരം റവന്യൂ ജില്ല സ്കൂൾ കലോത്സവം 2026-27 · 2026 നവംബർ 30, ഡിസംബർ 1, 2, 3, 4 · ഗവ. ഗേൾസ് ഹയർ സെക്കണ്ടറി സ്കൂൾ, കോട്ടൺഹിൽ, തിരുവനന്തപുരം</p></div>`;
 }
@@ -1405,7 +1559,8 @@ function renderGallery(){
 }
 
 /* ----- RESULTS ----- */
-const RESULT_URL='https://share.google/uOGI7fasRdJK0OQq0';
+const RESULT_URL_DEF='https://share.google/uOGI7fasRdJK0OQq0';
+const RESULT_URL=()=>((ST.settings||{}).resultUrl||RESULT_URL_DEF);
 let rTimer=null;
 function renderResults(){
  scr('results').innerHTML=`<div class="rs">
@@ -1417,7 +1572,7 @@ function renderResults(){
    <p class="rs-d">തിരുവനന്തപുരം റവന്യൂ ജില്ല കലോത്സവം</p>
    <div class="rs-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="rsArc"/></svg><b id="rsN">3</b></div>
    <p class="rs-m" id="rsMsg">ഔദ്യോഗിക റിസൾട്ട് പേജിലേക്ക് സ്വയം പോകുന്നു…</p>
-   <a class="btn pri rs-go" style="--c:#d68a00" href="${RESULT_URL}" target="_blank" rel="noopener" data-ext>${I.trophy}തിരുവനന്തപുരം ജില്ലാ ഫലങ്ങൾ കാണുക</a>
+   <a class="btn pri rs-go" style="--c:#d68a00" href="${RESULT_URL()}" target="_blank" rel="noopener" data-ext>${I.trophy}തിരുവനന്തപുരം ജില്ലാ ഫലങ്ങൾ കാണുക</a>
    <button type="button" class="btn ghost rs-stop" id="rsStop">ഇവിടെ നിൽക്കുക</button>
   </div>
   <p class="note">ഫലങ്ങൾ KITE-ന്റെ ഔദ്യോഗിക ഉത്സവം പോർട്ടലിലാണ് പ്രസിദ്ധീകരിക്കുന്നത്. പേജിൽ ജില്ല ചോദിച്ചാൽ "Thiruvananthapuram" തിരഞ്ഞെടുക്കുക.</p>
@@ -1432,92 +1587,270 @@ function startR(){
 }
 function openResult(){
  let ok=false;
- try{if(window.top&&window.top!==window){window.top.location.href=RESULT_URL;ok=true}}catch(_){}
- if(!ok){try{location.href=RESULT_URL;ok=true}catch(_){}}
+ try{if(window.top&&window.top!==window){window.top.location.href=RESULT_URL();ok=true}}catch(_){}
+ if(!ok){try{location.href=RESULT_URL();ok=true}catch(_){}}
  setTimeout(()=>{const m=$('#rsMsg');if(m)m.textContent='പേജ് തുറന്നില്ലെങ്കിൽ താഴെയുള്ള ബട്ടൺ അമർത്തുക.'},1500);
 }
 
-/* ================= SHARED DATA ================= */
-const VTYPES=[['bus','ബസ്','#9b1b3f'],['auto','ഓട്ടോറിക്ഷ','#c99a00'],['shuttle','ഷട്ടിൽ സർവീസ്','#e0137c'],['mini','മിനി ബസ്','#6b3fa0'],['van','ട്രാവലർ / വാൻ','#2f5fb3'],['jeep','ജീപ്പ് / കാർ','#2e9e48'],['other','മറ്റുള്ളവ','#46506e']];
+/* ================= DATA STORE ================= */
+const API=(()=>{try{return String(window.KX_API_URL||(window.parent!==window&&window.parent.KX_API_URL)||'').trim()}catch(_){return String(window.KX_API_URL||'').trim()}})();
+const MODE=API?'remote':'demo';
+const KEYS=['notices','contests','photos','media','vehicles','contacts','schedule','venues','guides','orgs','settings'];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const DEF={notices:[],contests:[],photos:[],media:[],vehicles:[],contacts:[],schedule:ITEMS_DEF,venues:V_DEF.map(v=>({...v,uid:v.id})),guides:G_DEF,orgs:ORG_DEF,settings:{resultUrl:RESULT_URL_DEF,posterUrl:''}};
+const ST={};
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(_){return false}}};
+let lastSig='';
+function applyData(d,quiet){
+ d=d||{};KEYS.forEach(k=>{ST[k]=(d[k]!==undefined&&d[k]!==null)?d[k]:clone(DEF[k])});
+ setVenues(ST.venues);setItems(ST.schedule);
+ const sig=JSON.stringify(d);if(sig===lastSig)return;lastSig=sig;
+ if(!quiet)refreshUI();
+}
+const uidGen=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function srcKey(){return MODE==='remote'?'kx_cache':'kx_demo'}
+applyData(ls.get(srcKey())||{},true);
+async function fetchRemote(){
+ if(MODE!=='remote')return;
+ try{const r=await fetch(API+(API.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j&&j.ok&&j.data){ls.set('kx_cache',j.data);applyData(j.data)}}catch(_){}
+}
+async function post(body){
+ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+ return r.json();
+}
+function adminPw(){try{return sessionStorage.getItem('kx_pw')||ADM.pw||''}catch(_){return ADM.pw||''}}
+async function saveKey(key,value){
+ ST[key]=value;
+ const all={};KEYS.forEach(k=>all[k]=ST[k]);
+ if(MODE==='remote'){
+  const j=await post({pw:adminPw(),action:'set',key,value});
+  if(!j||!j.ok)throw new Error(j&&j.err==='pw'?'പാസ്‌വേഡ് തെറ്റാണ്':'സേവ് ചെയ്യാനായില്ല');
+  ls.set('kx_cache',all);
+ }else{
+  if(!ls.set('kx_demo',all))throw new Error('ഈ ബ്രൗസറിൽ സ്ഥലം തീർന്നു (ഡെമോ മോഡ്)');
+ }
+ lastSig='';applyData(all);
+}
+function resizeImg(file,max,q){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+async function uploadImage(file){
+ if(MODE==='remote'){
+  const d=await resizeImg(file,1400,.84);
+  const j=await post({pw:adminPw(),action:'upload',name:(file.name||'photo').replace(/\.[^.]+$/,'')+'.jpg',mime:'image/jpeg',data:d.split(',')[1]});
+  if(!j||!j.ok||!j.url)throw new Error('ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യാനായില്ല');
+  return j.url;
+ }
+ return resizeImg(file,700,.72);
+}
+if(MODE==='remote'){fetchRemote();setInterval(fetchRemote,60000)}
+function refreshUI(){
+ if(typeof cur==='undefined'||!cur)return;
+ for(const k in built)delete built[k];
+ if(cur==='admin'){renderAdmin();built.admin=1;return}
+ if(cur==='home'){renderTicker();renderBanners();const t=$('.tiles');if(t){t.outerHTML=`<div class="tiles">${TILES().map(([h,tt,s,c,ic,n],i)=>`<a class="tile" href="#${h}" style="--c:${c};--i:${i}"><span class="face"></span><span class="shine"></span><span class="ic3">${ic}</span><span class="cnt">${n}</span><span class="tlab"><b>${tt}</b><small>${s}</small></span></a>`).join('')}</div>`;bindTiles()}built.home=1;return}
+ RENDER[cur]();built[cur]=1;
+}
+
+/* ================= PUBLIC: TICKER, BANNERS ================= */
+const activeNotices=()=>(ST.notices||[]).filter(n=>n.on!=='no'&&n.text).slice().sort((a,b)=>(b.ts||0)-(a.ts||0));
+function renderTicker(){
+ const el=$('#ticker');if(!el)return;const L=activeNotices();
+ if(!L.length){el.innerHTML='';return}
+ const one=L.map(n=>`<span class="tk-i">📢 ${esc(n.text)}</span>`).join('<span class="tk-s">✦</span>');
+ const len=L.reduce((a,n)=>a+n.text.length,0);const dur=Math.max(18,Math.round(len*0.28));
+ el.innerHTML=`<a class="tk" href="#notices" aria-label="അറിയിപ്പുകൾ"><span class="tk-h">${I.bell}<b>അറിയിപ്പ്</b></span><span class="tk-w"><span class="tk-in" style="--dur:${dur}s"><span class="tk-g">${one}<span class="tk-s">✦</span></span><span class="tk-g" aria-hidden="true">${one}<span class="tk-s">✦</span></span></span></span></a>`;
+}
+function renderBanners(){
+ const el=$('#cbanners');if(!el)return;
+ const L=(ST.contests||[]).filter(c=>c.published==='yes'&&c.home!=='no'&&(c.winners||[]).length);
+ el.innerHTML=L.map(c=>`<button type="button" class="cban" data-cw="${esc(c.uid)}"><span class="cb-cup">🏆</span><span class="cb-t"><small>ഫലം പ്രസിദ്ധീകരിച്ചു</small><b>${esc(c.title)} — വിജയികൾ</b></span><span class="cb-ph">${(c.winners||[]).slice(0,3).map(w=>w.photo?`<img src="${esc(w.photo)}" alt="">`:`<i>${esc((w.name||'?').charAt(0))}</i>`).join('')}</span><span class="go">›</span></button>`).join('');
+}
+
+/* ================= PUBLIC SCREENS ================= */
+function renderNotices(){
+ const L=(ST.notices||[]).filter(n=>n.text).slice().sort((a,b)=>(b.ts||0)-(a.ts||0));
+ scr('notices').innerHTML=`${head('#e0344f',I.bell,'Notifications','അറിയിപ്പുകൾ','സംഘാടക സമിതി നൽകുന്ന ഏറ്റവും പുതിയ വിവരങ്ങൾ.')}
+ <div class="nlist">${L.length?L.map((n,i)=>`<article class="nc${n.on==='no'?' old':''}" style="--i:${i}"><span class="nb">${I.bell}</span><div><p>${esc(n.text)}</p><small>${n.ts?new Date(n.ts).toLocaleString('ml-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):''}</small>${n.link?`<a class="btn ghost sm" href="${esc(n.link)}" target="_blank" rel="noopener">കൂടുതൽ ›</a>`:''}</div></article>`).join(''):'<div class="empty">ഇപ്പോൾ അറിയിപ്പുകളില്ല.</div>'}</div>`;
+}
+const CCAT={stu:['വിദ്യാർത്ഥികൾക്ക്','#2f5fb3'],par:['രക്ഷിതാക്കൾക്ക്','#d6177a'],pub:['പൊതുജനങ്ങൾക്ക്','#2e9e48'],all:['എല്ലാവർക്കും','#7b4bb7']};
+function renderContests(){
+ const L=(ST.contests||[]);
+ scr('contests').innerHTML=`${head('#7b4bb7',I.trophy,'Contests','മത്സരങ്ങൾ','വിദ്യാർത്ഥികൾക്കും രക്ഷിതാക്കൾക്കും പൊതുജനങ്ങൾക്കുമുള്ള പ്രത്യേക മത്സരങ്ങളും വിജയികളും.')}
+ <div class="clist">${L.length?L.map((c,i)=>{const cc=CCAT[c.cat]||CCAT.all;const pub=c.published==='yes'&&(c.winners||[]).length;return `<article class="cc" style="--c:${cc[1]};--i:${i}">
+  <div class="cc-cv">${c.cover?`<img src="${esc(c.cover)}" alt="">`:`<span class="cc-ph">🏆</span>`}<span class="cc-cat">${cc[0]}</span>${pub?'<span class="cc-pub">ഫലം ✓</span>':''}</div>
+  <div class="cc-bd"><h3>${esc(c.title)}</h3>${c.desc?`<p>${esc(c.desc)}</p>`:''}
+  ${pub?`<button type="button" class="btn pri" style="--c:#d68a00" data-cw="${esc(c.uid)}">🏆 വിജയികളെ കാണുക</button>`:`<span class="cc-wait">ഫലം ഉടൻ പ്രസിദ്ധീകരിക്കും</span>`}${c.link?` <a class="btn ghost sm" href="${esc(c.link)}" target="_blank" rel="noopener">വിശദാംശം ›</a>`:''}</div></article>`}).join(''):'<div class="empty">മത്സരങ്ങളുടെ വിവരങ്ങൾ ഉടൻ ചേർക്കും.</div>'}</div>`;
+}
+const PLACE={1:['ഒന്നാം സ്ഥാനം','#f0b429'],2:['രണ്ടാം സ്ഥാനം','#b8c2cc'],3:['മൂന്നാം സ്ഥാനം','#d08a4c'],4:['പ്രോത്സാഹന സമ്മാനം','#7b4bb7'],5:['പ്രത്യേക പരാമർശം','#0e9aa0']};
+function openWinners(uid){
+ const c=(ST.contests||[]).find(x=>x.uid===uid);if(!c)return;
+ const W=(c.winners||[]).slice().sort((a,b)=>(+a.place||9)-(+b.place||9));
+ const card=w=>{const p=PLACE[w.place]||[w.place||'വിജയി','#9b1b3f'];return `<div class="wc" style="--c:${p[1]}"><div class="wph">${w.photo?`<img src="${esc(w.photo)}" alt="${esc(w.name)}" data-zoom="${esc(w.photo)}">`:`<i>${esc((w.name||'?').charAt(0))}</i>`}<span class="wmd">${w.place<=3?['🥇','🥈','🥉'][w.place-1]:'🎖️'}</span></div><small>${p[0]}</small><b>${esc(w.name)}</b>${w.info?`<span>${esc(w.info)}</span>`:''}</div>`};
+ openSheet(`<button class="x" data-close aria-label="അടയ്ക്കുക">✕</button><div class="hd"></div>
+ <div class="wbanner"><div class="petals" aria-hidden="true">${Array.from({length:10},(_,i)=>`<span style="--l:${(i*41)%100}%;--d:${5+(i%4)}s;--dl:${-i*.7}s;--s:${.6+(i%3)*.2};--c:${['#ffd36a','#fff4d6','#ff9f43'][i%3]}"></span>`).join('')}</div><span class="wk">🏆 വിജയികൾ</span><h3>${esc(c.title)}</h3>${c.desc?`<p>${esc(c.desc)}</p>`:''}</div>
+ <div class="wgrid">${W.map(card).join('')||'<div class="empty">വിജയികളെ ചേർത്തിട്ടില്ല</div>'}</div>
+ <p class="note" style="text-align:center">എല്ലാ വിജയികൾക്കും അഭിനന്ദനങ്ങൾ! 🎉</p>`);
+}
+let PH_IDX=0;
+function renderPhotos(){
+ const L=ST.photos||[];
+ scr('photos').innerHTML=`${head('#00897b',I.camera,'Photo Gallery','ഫോട്ടോ ഗ്യാലറി','കലോത്സവ വേദികളിൽ നിന്നുള്ള ചിത്രങ്ങൾ — തൊട്ടാൽ വലുതായി കാണാം.')}
+ <div class="pgrid">${L.length?L.slice().reverse().map((p,i)=>`<button type="button" class="pg" data-ph="${L.length-1-i}" style="--i:${i}"><img src="${esc(p.url)}" alt="${esc(p.cap||'')}" loading="lazy">${p.cap?`<span>${esc(p.cap)}</span>`:''}</button>`).join(''):'<div class="empty">ഫോട്ടോകൾ ഉടൻ ചേർക്കും.</div>'}</div>`;
+}
+function openPhoto(i){const L=ST.photos||[];if(!L.length)return;PH_IDX=(i+L.length)%L.length;const p=L[PH_IDX];$('#lbimg').src=p.url;$('#lbimg').alt=p.cap||'';$('#lbcap').textContent=p.cap||'';$('#lb').classList.add('multi');$('#lb').hidden=false}
+const MT={youtube:['YouTube','#ff0000','<path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z" fill="currentColor"/>'],facebook:['Facebook','#1877f2','<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" fill="currentColor"/>'],instagram:['Instagram','#d62976','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>'],whatsapp:['WhatsApp','#25d366','<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="currentColor"/>'],telegram:['Telegram','#229ed9','<path d="M21.5 4.5 2.8 11.7c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8s.7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15c.3-1.3-.5-1.9-1.9-1.6z" fill="currentColor"/>'],tv:['ടിവി ചാനൽ','#9b1b3f','<rect x="2" y="7" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 2l-5 5-5-5" fill="none" stroke="currentColor" stroke-width="2"/>'],web:['വെബ്സൈറ്റ്','#2f5fb3','<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="2"/>']};
+function renderMedia(){
+ const L=ST.media||[];
+ scr('media').innerHTML=`${head('#1565c0',I.tv,'Media','മീഡിയ','കലോത്സവം തത്സമയം കാണാനും വാർത്തകൾ അറിയാനുമുള്ള ചാനലുകൾ.')}
+ <div class="mgrid">${L.length?L.map((m,i)=>{const t=MT[m.type]||MT.web;return `<a class="mc" href="${esc(m.url)}" target="_blank" rel="noopener" style="--c:${t[1]};--i:${i}"><span class="mi2"><svg viewBox="0 0 24 24">${t[2]}</svg></span><div><b>${esc(m.name)}</b><small>${esc(m.desc||t[0])}</small></div><span class="go">↗</span></a>`}).join(''):'<div class="empty">മീഡിയ ചാനലുകളുടെ ലിങ്കുകൾ ഉടൻ ചേർക്കും.</div>'}</div>`;
+}
+
+/* winners poster (admin link opens inside app) */
+const POSTER_URL=()=>String((ST.settings||{}).posterUrl||'').trim();
+function renderPoster(){
+ const u=POSTER_URL();
+ scr('poster').innerHTML=`${head('#e0137c',I.img,'Winners Poster','വിജയികളുടെ പോസ്റ്റർ','വിജയിയുടെ ഫോട്ടോയും വിവരങ്ങളും ചേർത്ത് മനോഹരമായ പോസ്റ്റർ തയ്യാറാക്കാം.')}
+ ${u?`<div class="pfbar"><span>🎨 പോസ്റ്റർ മേക്കർ</span><button type="button" class="btn ghost sm" id="pfre">↻ റീലോഡ്</button><a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">പുതിയ ടാബിൽ ↗</a></div>
+ <div class="pfwrap"><div class="pfload" id="pfload"><span class="spin"></span>ലോഡ് ചെയ്യുന്നു…</div><iframe id="pfr" src="${esc(u)}" title="വിജയികളുടെ പോസ്റ്റർ" allow="clipboard-write; fullscreen; camera" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+ <p class="note" style="text-align:center">പേജ് ഇവിടെ തുറക്കുന്നില്ലെങ്കിൽ "പുതിയ ടാബിൽ" അമർത്തുക.</p>`:'<div class="empty">പോസ്റ്റർ തയ്യാറാക്കാനുള്ള ലിങ്ക് ഉടൻ ചേർക്കും.</div>'}`;
+ const f=$('#pfr');if(f){f.addEventListener('load',()=>{const l=$('#pfload');l&&l.remove()});$('#pfre').onclick=()=>{f.src=u}}
+}
+
+/* vehicles / contacts lists (public) */
+const VTYPES=[['auto','ഓട്ടോറിക്ഷ','#c99a00'],['bus','ബസ്','#9b1b3f'],['shuttle','ഷട്ടിൽ സർവീസ്','#e0137c'],['mini','മിനി ബസ്','#6b3fa0'],['van','ട്രാവലർ / വാൻ','#2f5fb3'],['jeep','ജീപ്പ് / കാർ','#2e9e48'],['other','മറ്റുള്ളവ','#46506e']];
 const VT={};VTYPES.forEach(t=>VT[t[0]]={n:t[1],c:t[2]});
-const FORMS={
- vehicles:{title:'വാഹന വിവരം',fields:[['type','വാഹന തരം','select',VTYPES.map(t=>[t[0],t[1]])],['name','പേര് / സർവീസ്','text','ഉദാ: ഷട്ടിൽ 1 / ഡ്രൈവറുടെ പേര്',1],['from','പുറപ്പെടുന്ന സ്ഥലം / സ്റ്റാൻഡ്','text','ഉദാ: തമ്പാനൂർ'],['to','എത്തുന്ന സ്ഥലം','text','ഉദാ: കോട്ടൺഹിൽ'],['via','വഴി (ഓപ്ഷണൽ)','text','','full'],['time','സമയം','text','ഉദാ: 8.00 AM'],['reg','വാഹന നമ്പർ','text','KL 01 A 1234'],['person','ചുമതലക്കാരൻ / ഡ്രൈവർ','text',''],['phone','ഫോൺ നമ്പർ','tel','10 അക്കം'],['note','കുറിപ്പ്','textarea','','full']]},
- contacts:{title:'ഹെൽപ്പ് ഡെസ്ക് അംഗം',fields:[['name','പേര്','text','',1],['role','ചുമതല','text','ഉദാ: ട്രാൻസ്പോർട്ട് കമ്മിറ്റി'],['phone','ഫോൺ നമ്പർ','tel','',1]]},
- stays:{title:'താമസ കേന്ദ്രം',fields:[['name','സ്കൂൾ / കേന്ദ്രത്തിന്റെ പേര്','text','',1],['cat','വിഭാഗം','select',Object.entries(SCAT).map(([k,v])=>[k,v[0]])],['for','ആർക്ക് (ഉപജില്ല / വിഭാഗം)','text','ഉദാ: നെയ്യാറ്റിൻകര ഉപജില്ല'],['place','സ്ഥലം','text',''],['person','ചുമതലക്കാരൻ','text',''],['phone','ഫോൺ നമ്പർ','tel',''],['note','കുറിപ്പ്','textarea','','full']]}
-};
-const DATA={vehicles:[],contacts:[],stays:[]};
-let db=null,canWrite=false,vq='',dbState='loading';
-const edBtns=(col,id)=>canWrite?`<div class="edit-btns"><button type="button" data-ed="${col}" data-id="${esc(id)}" aria-label="തിരുത്തുക">${I.edit}</button><button type="button" data-del="${col}" data-id="${esc(id)}" aria-label="നീക്കം ചെയ്യുക">${I.trash}</button></div>`:'';
+let vq='';
 const plate=r=>r?`<span class="plate"><i>IND</i>${esc(String(r).toUpperCase())}</span>`:'';
 function renderVList(){
  const el=$('#vlist');if(!el)return;
- const L=DATA.vehicles.filter(x=>!vq||JSON.stringify(x).toLowerCase().includes(vq.toLowerCase()));
+ const L=(ST.vehicles||[]).filter(x=>!vq||JSON.stringify(x).toLowerCase().includes(vq.toLowerCase()));
  el.innerHTML=L.length?L.map(x=>{const t=VT[x.type]||VT.other;
-  if(x.type==='auto')return `<article class="tc ac">${edBtns('vehicles',x.id)}<div class="art">${AUTO_SVG()}</div><div class="body"><div><div class="nm" style="font-family:var(--ml-d)">${esc(x.name)}</div><div class="meta" style="margin-top:6px">${x.from?`<span>${I.pin}${esc(x.from)}</span>`:''}${x.time?`<span>${I.clock}${esc(x.time)}</span>`:''}</div></div>${x.reg?`<div>${plate(x.reg)}</div>`:''}${x.note?`<div style="font-family:var(--ml-d);font-weight:600;color:var(--ink2);font-size:14.5px">${esc(x.note)}</div>`:''}<div class="callrow">${x.phone?`<span class="ph">${esc(fmt(x.phone))}</span>`:''}${callBtns(x.phone)}</div></div></article>`;
-  return `<article class="tc" style="--c:${t.c}">${edBtns('vehicles',x.id)}<div class="row"><span class="ticon">${I.bus}</span><div style="min-width:0;padding-right:70px"><span class="typ">${t.n}</span><h4>${esc(x.name||t.n)}</h4></div></div>
+  if(x.type==='auto')return `<article class="tc ac"><div class="art">${x.status==='busy'?'<span class="avail busy"><i></i>തിരക്കിലാണ്</span>':'<span class="avail"><i></i>ലഭ്യമാണ്</span>'}${AUTO_SVG()}</div><div class="body"><div><div class="nm" style="font-family:var(--ml-d)">${esc(x.name)}</div><div class="meta" style="margin-top:6px">${x.from?`<span>${I.pin}${esc(x.from)}</span>`:''}${x.time?`<span>${I.clock}${esc(x.time)}</span>`:''}</div></div>${x.reg?`<div>${plate(x.reg)}</div>`:''}${x.note?`<div style="font-family:var(--ml-d);font-weight:600;color:var(--ink2);font-size:14.5px">${esc(x.note)}</div>`:''}<div class="callrow">${x.phone?`<span class="ph">${esc(fmt(x.phone))}</span>`:''}${callBtns(x.phone)}</div></div></article>`;
+  return `<article class="tc" style="--c:${t.c}"><div class="row"><span class="ticon">${I.bus}</span><div style="min-width:0"><span class="typ">${t.n}</span><h4>${esc(x.name||t.n)}</h4></div></div>
   ${x.from||x.to?`<div class="route"><span class="dt"></span><div><span>${esc(x.from||'—')}</span></div>${x.via?`<span class="ln"></span><small>വഴി: ${esc(x.via)}</small>`:''}<span class="ln"></span><span></span><span class="dt e"></span><div><span>${esc(x.to||'—')}</span></div></div>`:''}
   <div class="meta">${x.time?`<span>${I.clock}${esc(x.time)}</span>`:''}${x.person?`<span>${I.user}${esc(x.person)}</span>`:''}</div>
   ${x.reg?`<div>${plate(x.reg)}</div>`:''}${x.note?`<div style="font-family:var(--ml-d);font-weight:600;color:var(--ink2);font-size:14.5px">${esc(x.note)}</div>`:''}
-  <div class="callrow">${x.phone?`<span class="ph">${esc(fmt(x.phone))}</span>`:''}${callBtns(x.phone)}</div></article>`}).join(''):`<div class="empty" style="grid-column:1/-1">${vq?'ഈ തിരച്ചിലിന് ഫലമില്ല':'വാഹന വിവരങ്ങൾ കമ്മിറ്റി ഉടൻ ചേർക്കും.'}</div>`;
- const st=$('#vstat');if(st){st.hidden=dbState==='off';st.classList.toggle('warn',dbState!=='ok');st.textContent=dbState==='ok'?`${DATA.vehicles.length} വാഹനങ്ങൾ · തത്സമയം`:dbState==='slow'?'വിവരങ്ങൾ ലഭിക്കാൻ വൈകുന്നു…':dbState==='err'?'വിവരങ്ങൾ ലഭ്യമല്ല':'വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു…'}
+  <div class="callrow">${x.phone?`<span class="ph">${esc(fmt(x.phone))}</span>`:''}${callBtns(x.phone)}</div></article>`}).join(''):`<div class="empty" style="grid-column:1/-1">${vq?'ഈ തിരച്ചിലിന് ഫലമില്ല':'ഓട്ടോ, വാഹന നമ്പറുകൾ ഉടൻ ചേർക്കും.'}</div>`;
 }
 function renderContacts(){
- const el=$('#cgrid');if(!el)return;
- $('#chead').hidden=!DATA.contacts.length&&!canWrite;
- el.innerHTML=DATA.contacts.map(x=>`<div class="ct">${edBtns('contacts',x.id)}<span class="av">${esc((x.name||'?').trim().charAt(0))}</span><div style="min-width:0;padding-right:${canWrite?70:0}px"><b>${esc(x.name)}</b><small>${esc(x.role||'ഹെൽപ്പ് ഡെസ്ക്')}</small>${x.phone?`<a href="tel:${digits(x.phone)}">${esc(fmt(x.phone))}</a>`:''}</div></div>`).join('');
+ const el=$('#cgrid');if(!el)return;const L=ST.contacts||[];
+ $('#chead').hidden=!L.length;
+ el.innerHTML=L.map(x=>`<div class="ct"><span class="av">${esc((x.name||'?').trim().charAt(0))}</span><div style="min-width:0"><b>${esc(x.name)}</b><small>${esc(x.role||'ഹെൽപ്പ് ഡെസ്ക്')}</small>${x.phone?`<a href="tel:${digits(x.phone)}">${esc(fmt(x.phone))}</a>`:''}</div></div>`).join('');
 }
-function setEditUI(){$$('[data-add]').forEach(b=>b.hidden=!canWrite);renderVList();renderContacts();renderSList()}
 
-let editing=null;
-function openModal(col,item){
- editing={col,id:item?item.id:null};const F=FORMS[col];
- $('#mtitle').textContent=(item?'തിരുത്തുക · ':'പുതിയ ')+F.title;
- $('#mfields').innerHTML=F.fields.map(([k,l,t,o,req])=>{const val=item?item[k]||'':'';const full=(o==='full'||req==='full')?' full':'';const r=req===1?' required':'';
-  if(t==='select')return `<div class="fld${full}"><label for="f_${k}">${l}</label><select id="f_${k}" name="${k}">${o.map(([v,n])=>`<option value="${esc(v)}"${val===v?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`;
-  if(t==='textarea')return `<div class="fld full"><label for="f_${k}">${l}</label><textarea id="f_${k}" name="${k}" maxlength="400">${esc(val)}</textarea></div>`;
-  return `<div class="fld${full}"><label for="f_${k}">${l}${req===1?' *':''}</label><input id="f_${k}" name="${k}" type="${t}" placeholder="${esc(o==='full'?'':o)}" value="${esc(val)}" maxlength="120"${r}${t==='tel'?' inputmode="tel"':''}></div>`}).join('');
- $('#merr').hidden=true;$('#modal').hidden=false;setTimeout(()=>{const f=$('#mfields input,#mfields select');f&&f.focus()},50);
+/* ================= ADMIN ================= */
+const ADM={ok:false,pw:'',sec:'notices',sd:30,sq:''};
+try{ADM.ok=sessionStorage.getItem('kx_adm')==='1';ADM.pw=sessionStorage.getItem('kx_pw')||''}catch(_){}
+const h6=s=>{let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
+const PW_H='11kq1wb';
+const YN=[['yes','അതെ'],['no','ഇല്ല']];
+const AF={
+ notices:{t:'അറിയിപ്പുകൾ',ic:'bell',sum:x=>x.text,sub:x=>(x.on==='no'?'⏸ മറച്ചിരിക്കുന്നു':'▶ സ്ക്രോളിംഗിൽ കാണിക്കുന്നു'),f:[['text','അറിയിപ്പ്','textarea','',1],['link','ലിങ്ക് (ഓപ്ഷണൽ)','url',''],['on','ഹോമിലെ സ്ക്രോളിംഗിൽ കാണിക്കണോ?','select',YN]]},
+ contests:{t:'മത്സരങ്ങൾ & വിജയികൾ',ic:'trophy',sum:x=>x.title,sub:x=>`${(CCAT[x.cat]||CCAT.all)[0]} · ${(x.winners||[]).length} വിജയികൾ · ${x.published==='yes'?'ഫലം പ്രസിദ്ധീകരിച്ചു':'ഫലം പ്രസിദ്ധീകരിച്ചിട്ടില്ല'}`,f:[['title','മത്സരത്തിന്റെ പേര്','text','ഉദാ: റീൽസ് മത്സരം',1],['cat','ആർക്ക്','select',Object.entries(CCAT).map(([k,v])=>[k,v[0]])],['desc','വിവരണം','textarea',''],['cover','കവർ ചിത്രം','image',''],['link','വിശദാംശ ലിങ്ക് (ഓപ്ഷണൽ)','url',''],['published','ഫലം പ്രസിദ്ധീകരിക്കണോ?','select',[['no','ഇല്ല'],['yes','അതെ']]],['home','ഹോമിൽ "വിജയികൾ" ബാനർ കാണിക്കണോ?','select',YN]]},
+ photos:{t:'ഫോട്ടോ ഗ്യാലറി',ic:'camera',sum:x=>x.cap||'ഫോട്ടോ',img:x=>x.url,f:[['url','ഫോട്ടോ','image','',1],['cap','അടിക്കുറിപ്പ്','text','']]},
+ media:{t:'മീഡിയ ചാനലുകൾ',ic:'tv',sum:x=>x.name,sub:x=>x.url,f:[['name','ചാനലിന്റെ പേര്','text','',1],['type','തരം','select',Object.entries(MT).map(([k,v])=>[k,v[0]])],['url','ലിങ്ക്','url','https://',1],['desc','ചെറിയ വിവരണം','text','ഉദാ: തത്സമയ സംപ്രേഷണം']]},
+ poster:{t:'പോസ്റ്റർ ലിങ്ക്',ic:'img',single:1,key:'settings',f:[['posterUrl','വിജയികളുടെ പോസ്റ്റർ — പോസ്റ്റർ മേക്കർ ലിങ്ക്','url','https://',1]]},
+ vehicles:{t:'ഓട്ടോ · വാഹനങ്ങൾ',ic:'auto',sum:x=>x.name,sub:x=>`${(VT[x.type]||VT.other).n}${x.phone?' · '+fmt(x.phone):''}${x.reg?' · '+x.reg:''}`,f:[['type','വാഹന തരം','select',VTYPES.map(t=>[t[0],t[1]])],['name','പേര് / ഡ്രൈവർ / സർവീസ്','text','',1],['phone','ഫോൺ നമ്പർ','tel',''],['reg','വാഹന നമ്പർ','text','KL 01 A 1234'],['from','സ്റ്റാൻഡ് / പുറപ്പെടുന്ന സ്ഥലം','text',''],['to','എത്തുന്ന സ്ഥലം','text',''],['via','വഴി','text',''],['time','സമയം','text',''],['person','ചുമതലക്കാരൻ','text',''],['status','ലഭ്യത (ഓട്ടോ)','select',[['free','ലഭ്യമാണ്'],['busy','തിരക്കിലാണ്']]],['note','കുറിപ്പ്','textarea','']]},
+ contacts:{t:'ഹെൽപ്പ് ഡെസ്ക്',ic:'phone',sum:x=>x.name,sub:x=>`${x.role||''} ${x.phone?fmt(x.phone):''}`,f:[['name','പേര്','text','',1],['role','ചുമതല','text',''],['phone','ഫോൺ നമ്പർ','tel','',1]]},
+ schedule:{t:'മത്സര സമയക്രമം',ic:'cal',sum:x=>x.n,sub:x=>`${dML(+x.d)} · ${x.t} · ${(VB[x.v]||{short:x.v}).short}${x.sub?' · '+x.sub:''}`,f:[['d','ദിവസം','select',()=>DAYS.map(d=>[String(d[0]),dML(d[0])])],['t','സമയം','text','ഉദാ: 9.00 AM',1],['n','ഇനം','text','ഉദാ: ഭരതനാട്യം HS G',1],['v','വേദി','select',()=>V.map(v=>[v.id,(v.no&&v.no!=='★'?v.no+'. ':'')+v.n])],['sub','ഉപവിഭാഗം / റൂം','text','ഉദാ: അറബിക് കലോത്സവം / റൂം 5']]},
+ venues:{t:'വേദികൾ',ic:'stage',sum:x=>(x.no&&x.no!=='★'?x.no+'. ':'')+x.n,sub:x=>x.bl||'',f:[['no','വേദി നമ്പർ','text','ഉദാ: 15'],['n','വേദിയുടെ പേര്','text','',1],['bl','കെട്ടിടം / സ്ഥലം','text',''],['short','ചുരുക്കപ്പേര്','text','ഉദാ: വേദി 15'],['q','Google Maps തിരയൽ','text','സ്ഥലത്തിന്റെ പേര്, Thiruvananthapuram'],['note','കുറിപ്പ്','text',''],['c','നിറം','color','#9b1b3f']]},
+ guides:{t:'പൊതുനിർദ്ദേശങ്ങൾ',ic:'flag',sum:x=>x.text,f:[['text','നിർദ്ദേശം','textarea','',1]]},
+ orgs:{t:'സംഘാടകർ',ic:'users',sum:x=>x.name,sub:x=>`${x.role||''} ${x.phone?fmt(x.phone):''}`,f:[['name','പേര്','text','',1],['role','ചുമതല','text',''],['desc','വിവരണം','text',''],['phone','ഫോൺ','tel',''],['phone2','ഫോൺ 2','tel','']]},
+ settings:{t:'ക്രമീകരണങ്ങൾ',ic:'lock',single:1,f:[['resultUrl','മത്സരഫലങ്ങൾ — തിരുവനന്തപുരം ജില്ലാ റിസൾട്ട് ലിങ്ക്','url','https://',1],['posterUrl','വിജയികളുടെ പോസ്റ്റർ — പോസ്റ്റർ മേക്കർ ലിങ്ക് (ആപ്പിനുള്ളിൽ തുറക്കും)','url','https://']]}
+};
+const WF=[['place','സ്ഥാനം','select',Object.entries(PLACE).map(([k,v])=>[k,v[0]])],['name','വിജയിയുടെ പേര്','text','',1],['info','സ്കൂൾ / സ്ഥലം / വിവരം','text',''],['photo','ഫോട്ടോ','image','']];
+function renderAdmin(){
+ const el=scr('admin');
+ if(!ADM.ok){
+  el.innerHTML=`<div class="adlogin"><div class="al-ic">${I.lock}</div><h2>അഡ്മിൻ പോർട്ടൽ</h2><p>കലാ മാമാങ്കം ആപ്പിലെ വിവരങ്ങൾ ചേർക്കാനും മാറ്റാനും</p>
+  <form id="alf"><input id="apw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="പാസ്‌വേഡ്" aria-label="പാസ്‌വേഡ്"><button class="btn pri" style="--c:#9b1b3f" type="submit">${I.lock}പ്രവേശിക്കുക</button></form><p class="aerr" id="aerr" hidden></p></div>`;
+  $('#alf').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#apw').value.trim();const er=$('#aerr');er.hidden=true;
+   let ok=false;
+   if(MODE==='remote'){try{const j=await post({pw,action:'check'});ok=!!(j&&j.ok)}catch(_){er.textContent='സെർവറുമായി ബന്ധപ്പെടാനായില്ല';er.hidden=false;return}}
+   else ok=h6(pw)===PW_H;
+   if(!ok){er.textContent='പാസ്‌വേഡ് തെറ്റാണ്';er.hidden=false;return}
+   ADM.ok=true;ADM.pw=pw;try{sessionStorage.setItem('kx_adm','1');sessionStorage.setItem('kx_pw',pw)}catch(_){}
+   renderAdmin()});
+  setTimeout(()=>{const i=$('#apw');i&&i.focus()},200);return;
+ }
+ const sec=ADM.sec,F=AF[sec];
+ let list=F.single?null:(ST[sec]||[]);
+ let body='';
+ if(F.single){const o=ST[F.key||sec]||{};body=F.f.map(ff=>`<div class="arow"><div class="atx"><b>${esc(ff[1])}</b><small>${esc(o[ff[0]]||'— ചേർത്തിട്ടില്ല —')}</small></div></div>`).join('')+`<div style="padding-top:10px"><button type="button" class="btn pri sm" style="--c:#9b1b3f" data-aed="${sec}" data-uid="_">${I.edit}ലിങ്കുകൾ മാറ്റുക</button></div>`}
+ else{
+  let L=list.map((x,i)=>({x,i}));
+  if(sec==='schedule'){L=L.filter(({x})=>+x.d===ADM.sd&&(!ADM.sq||(x.n||'').includes(ADM.sq))).sort((a,b)=>tval(a.x.t)-tval(b.x.t))}
+  body=(sec==='schedule'?`<div class="asf"><div class="chips">${DAYS.map(d=>`<button type="button" class="chip" data-asd="${d[0]}" style="--c:${d[3]}" aria-pressed="${d[0]===ADM.sd}"><i></i>${dML(d[0])}</button>`).join('')}</div><input class="search" id="asq" type="search" placeholder="ഇനം തിരയുക" value="${esc(ADM.sq)}"></div>`:'')+
+  (L.length?L.map(({x,i})=>`<div class="arow">${F.img?`<img class="athumb" src="${esc(F.img(x))}" alt="">`:''}<div class="atx"><b>${esc(F.sum(x)||'—')}</b>${F.sub?`<small>${esc(F.sub(x)||'')}</small>`:''}</div>
+   <div class="abtns">${sec!=='schedule'?`<button type="button" class="ib" data-amv="${sec}" data-i="${i}" data-dir="-1" aria-label="മുകളിലേക്ക്">${I.up}</button><button type="button" class="ib" data-amv="${sec}" data-i="${i}" data-dir="1" aria-label="താഴേക്ക്">${I.down2}</button>`:''}<button type="button" class="ib" data-aed="${sec}" data-uid="${esc(x.uid)}" aria-label="തിരുത്തുക">${I.edit}</button><button type="button" class="ib del" data-adel="${sec}" data-uid="${esc(x.uid)}" aria-label="നീക്കം ചെയ്യുക">${I.trash}</button></div>
+   ${sec==='contests'?`<div class="awin">${(x.winners||[]).slice().sort((a,b)=>(+a.place||9)-(+b.place||9)).map(w=>`<div class="awr">${w.photo?`<img src="${esc(w.photo)}" alt="">`:`<i>${esc((w.name||'?').charAt(0))}</i>`}<span><b>${esc(w.name)}</b><small>${(PLACE[w.place]||[w.place])[0]}${w.info?' · '+esc(w.info):''}</small></span><button type="button" class="ib" data-wed="${esc(x.uid)}" data-wid="${esc(w.uid)}" aria-label="തിരുത്തുക">${I.edit}</button><button type="button" class="ib del" data-wdel="${esc(x.uid)}" data-wid="${esc(w.uid)}" aria-label="നീക്കം ചെയ്യുക">${I.trash}</button></div>`).join('')}<button type="button" class="btn ghost sm" data-wadd="${esc(x.uid)}">${I.plus}വിജയിയെ ചേർക്കുക</button>${x.published==='yes'?'':` <button type="button" class="btn pri sm" style="--c:#2e9e48" data-wpub="${esc(x.uid)}">✓ ഫലം പ്രസിദ്ധീകരിക്കുക</button>`}</div>`:''}</div>`).join(''):'<div class="empty">ഒന്നും ചേർത്തിട്ടില്ല</div>');
+ }
+ el.innerHTML=`<div class="adhead"><div><span class="kick2">${MODE==='remote'?'🟢 ഓൺലൈൻ · എല്ലാവർക്കും കാണാം':'🟠 ഡെമോ മോഡ് · ഈ ബ്രൗസറിൽ മാത്രം'}</span><h2>അഡ്മിൻ പോർട്ടൽ</h2></div><button type="button" class="btn ghost sm" id="alo">${I.lock}ലോഗൗട്ട്</button></div>
+ ${MODE==='demo'?'<p class="demo">ബാക്കെൻഡ് (Google Apps Script) ലിങ്ക് ചേർക്കാത്തതിനാൽ മാറ്റങ്ങൾ ഈ ബ്രൗസറിൽ മാത്രമേ സൂക്ഷിക്കൂ. എല്ലാവർക്കും കാണാൻ സജ്ജീകരണ നിർദ്ദേശങ്ങൾ പാലിക്കുക.</p>':''}
+ <div class="asecs">${Object.entries(AF).map(([k,v])=>`<button type="button" class="asec${k===sec?' on':''}" data-asec="${k}">${I[v.ic]||''}<span>${v.t}</span>${!v.single?`<em>${(ST[k]||[]).length}</em>`:''}</button>`).join('')}</div>
+ <div class="apanel"><div class="aph"><h3>${F.t}</h3>${F.single?'':`<button type="button" class="btn pri sm" style="--c:#9b1b3f" data-aadd="${sec}">${I.plus}പുതിയത് ചേർക്കുക</button>`}</div>${body}</div>`;
+ $('#alo').onclick=()=>{ADM.ok=false;ADM.pw='';try{sessionStorage.removeItem('kx_adm');sessionStorage.removeItem('kx_pw')}catch(_){}renderAdmin()};
+ const q=$('#asq');if(q)q.addEventListener('input',e=>{ADM.sq=e.target.value.trim();clearTimeout(q._t);q._t=setTimeout(()=>{renderAdmin();const n=$('#asq');n&&(n.focus(),n.setSelectionRange(n.value.length,n.value.length))},350)});
 }
-function closeModal(){$('#modal').hidden=true;editing=null}
+/* generic form modal */
+let EDIT=null;
+function openForm(title,fields,item,onSave){
+ EDIT={fields,onSave,files:{}};
+ $('#mtitle').textContent=title;
+ $('#mfields').innerHTML=fields.map(([k,l,t,o,req])=>{let val=item&&item[k]!=null?String(item[k]):'';const r=req===1?' required':'';
+  if(t==='select'){const opts=typeof o==='function'?o():o;if(!val&&opts[0])val=opts[0][0];return `<div class="fld full"><label for="f_${k}">${l}</label><select id="f_${k}" name="${k}">${opts.map(([v,n])=>`<option value="${esc(v)}"${val===String(v)?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`}
+  if(t==='textarea')return `<div class="fld full"><label for="f_${k}">${l}${req===1?' *':''}</label><textarea id="f_${k}" name="${k}" maxlength="1500"${r}>${esc(val)}</textarea></div>`;
+  if(t==='image')return `<div class="fld full"><label>${l}${req===1?' *':''}</label><div class="imgf"><img id="pv_${k}" src="${esc(val)}" alt=""${val?'':' hidden'}><div><input type="file" accept="image/*" data-file="${k}"><input id="f_${k}" name="${k}" type="url" placeholder="അല്ലെങ്കിൽ ചിത്രത്തിന്റെ ലിങ്ക്" value="${esc(val)}"></div></div></div>`;
+  if(t==='color')return `<div class="fld"><label for="f_${k}">${l}</label><input id="f_${k}" name="${k}" type="color" value="${esc(val||o)}"></div>`;
+  return `<div class="fld full"><label for="f_${k}">${l}${req===1?' *':''}</label><input id="f_${k}" name="${k}" type="${t}" placeholder="${esc(o)}" value="${esc(val)}" maxlength="500"${r}${t==='tel'?' inputmode="tel"':''}></div>`}).join('');
+ $$('#mfields [data-file]').forEach(inp=>inp.addEventListener('change',()=>{const f=inp.files[0];if(!f)return;const k=inp.dataset.file;EDIT.files[k]=f;const pv=$('#pv_'+k);const fr=new FileReader();fr.onload=()=>{pv.src=fr.result;pv.hidden=false};fr.readAsDataURL(f)}));
+ $('#merr').hidden=true;$('#modal').hidden=false;
+}
+function closeModal(){$('#modal').hidden=true;EDIT=null}
 $('#mcancel').onclick=closeModal;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 $('#mform').addEventListener('submit',async e=>{
- e.preventDefault();if(!editing||!db)return;
- const fd=new FormData($('#mform')),o={};FORMS[editing.col].fields.forEach(([k])=>o[k]=String(fd.get(k)||'').trim().slice(0,400));
- if(o.phone&&digits(o.phone).length<10){$('#merr').textContent='ശരിയായ ഫോൺ നമ്പർ നൽകുക';$('#merr').hidden=false;return}
- const btn=$('#msave');btn.disabled=true;btn.textContent='സേവ് ചെയ്യുന്നു…';
- try{const col=db.collection(editing.col);
-  if(editing.id){const old=DATA[editing.col].find(x=>x.id===editing.id)||{};await col.doc(editing.id).set(Object.assign({},o,{ts:old.ts||Date.now()}))}
-  else await col.add(Object.assign({},o,{ts:Date.now()}));
-  closeModal();
- }catch(err){$('#merr').textContent=err&&err.code==='invalid_argument'?'വിവരങ്ങൾ ചേർക്കാൻ അനുവാദമില്ല (കമ്മിറ്റി അംഗങ്ങൾക്ക് മാത്രം).':err&&err.code==='quota_exceeded'?'സംഭരണ പരിധി കഴിഞ്ഞു.':'സേവ് ചെയ്യാനായില്ല, വീണ്ടും ശ്രമിക്കുക.';$('#merr').hidden=false;if(err&&err.code==='invalid_argument'){canWrite=false;setEditUI()}}
+ e.preventDefault();if(!EDIT)return;
+ const fd=new FormData($('#mform')),o={};
+ const btn=$('#msave');btn.disabled=true;btn.textContent='സേവ് ചെയ്യുന്നു…';const er=$('#merr');er.hidden=true;
+ try{
+  for(const [k,,t,,req] of EDIT.fields){
+   if(t==='image'&&EDIT.files[k]){btn.textContent='ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുന്നു…';o[k]=await uploadImage(EDIT.files[k])}
+   else o[k]=String(fd.get(k)||'').trim();
+   if(req===1&&!o[k])throw new Error('എല്ലാ * ഫീൽഡുകളും പൂരിപ്പിക്കുക');
+  }
+  btn.textContent='സേവ് ചെയ്യുന്നു…';
+  await EDIT.onSave(o);closeModal();toast('സേവ് ചെയ്തു ✓');
+ }catch(err){er.textContent=(err&&err.message)||'സേവ് ചെയ്യാനായില്ല';er.hidden=false}
  finally{btn.disabled=false;btn.textContent='സേവ് ചെയ്യുക'}
 });
-let delT=null;
-$('#cno').onclick=()=>{$('#confirm').hidden=true;delT=null};
-$('#cyes').onclick=async()=>{if(!delT||!db)return;const b=$('#cyes');b.disabled=true;try{await db.collection(delT.col).doc(delT.id).delete()}catch(_){}b.disabled=false;$('#confirm').hidden=true;delT=null};
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('data-se','');document.body.appendChild(t)}t.textContent=m;t.className='show';clearTimeout(t._t);t._t=setTimeout(()=>t.className='',2200)}
+const listOf=sec=>clone(ST[sec]||[]);
+function adminAdd(sec){const F=AF[sec];const init=sec==='schedule'?{d:String(ADM.sd)}:sec==='notices'?{on:'yes'}:{};openForm('പുതിയത് · '+F.t,F.f,init,async o=>{const L=listOf(sec);const it=Object.assign({uid:uidGen(),ts:Date.now()},o);if(sec==='venues'){it.id=it.uid}if(sec==='schedule')it.d=+it.d;if(sec==='notices')L.unshift(it);else L.push(it);await saveKey(sec,L)})}
+function adminEdit(sec,uid){const F=AF[sec];
+ if(F.single){const K=F.key||sec;openForm(F.t,F.f,ST[K]||{},async o=>{await saveKey(K,Object.assign({},ST[K]||{},o))});return}
+ const L=listOf(sec);const ix=L.findIndex(x=>x.uid===uid);if(ix<0)return;
+ openForm('തിരുത്തുക · '+F.t,F.f,L[ix],async o=>{const M2=listOf(sec);const j=M2.findIndex(x=>x.uid===uid);if(j<0)return;Object.assign(M2[j],o);if(sec==='schedule')M2[j].d=+M2[j].d;await saveKey(sec,M2)})}
+let DEL=null;
+function adminDel(sec,uid,wid){const L=ST[sec]||[];const x=L.find(y=>y.uid===uid)||{};
+ let label=AF[sec].sum(x)||'';if(wid){const w=(x.winners||[]).find(y=>y.uid===wid)||{};label=w.name||''}
+ DEL={sec,uid,wid};$('#cmsg').textContent=label;$('#confirm').hidden=false}
+$('#cno').onclick=()=>{$('#confirm').hidden=true;DEL=null};
+$('#cyes').onclick=async()=>{if(!DEL)return;const b=$('#cyes');b.disabled=true;
+ try{const L=listOf(DEL.sec);if(DEL.wid){const c=L.find(y=>y.uid===DEL.uid);if(c)c.winners=(c.winners||[]).filter(w=>w.uid!==DEL.wid)}else{const j=L.findIndex(y=>y.uid===DEL.uid);if(j>=0)L.splice(j,1)}await saveKey(DEL.sec,L);toast('നീക്കം ചെയ്തു')}catch(err){toast((err&&err.message)||'പിശക്')}
+ b.disabled=false;$('#confirm').hidden=true;DEL=null};
+async function adminMove(sec,i,dir){const L=listOf(sec);const j=i+dir;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];try{await saveKey(sec,L)}catch(err){toast(err.message)}}
+function winnerForm(cuid,wid){const L=listOf('contests');const c=L.find(x=>x.uid===cuid);if(!c)return;const w=wid?(c.winners||[]).find(y=>y.uid===wid):{place:'1'};
+ openForm((wid?'തിരുത്തുക · ':'പുതിയ ')+'വിജയി — '+c.title,WF,w,async o=>{const M2=listOf('contests');const cc=M2.find(x=>x.uid===cuid);cc.winners=cc.winners||[];if(wid){Object.assign(cc.winners.find(y=>y.uid===wid),o)}else cc.winners.push(Object.assign({uid:uidGen()},o));await saveKey('contests',M2)})}
+async function publishContest(cuid){const L=listOf('contests');const c=L.find(x=>x.uid===cuid);if(!c)return;if(!(c.winners||[]).length){toast('ആദ്യം വിജയികളെ ചേർക്കുക');return}c.published='yes';if(!c.home)c.home='yes';try{await saveKey('contests',L);toast('ഫലം പ്രസിദ്ധീകരിച്ചു 🏆')}catch(err){toast(err.message)}}
 
-(async function(){
- if(!window.claude||!claude.use){dbState='off';renderVList();return}
- try{db=await claude.use('db')}catch(_){db=null}
- if(!db){dbState='off';renderVList();return}
- try{const u=await claude.use('user');const c=u?await u.can('data.write'):null;canWrite=c!==false}catch(_){canWrite=true}
- setEditUI();
- const tm=setTimeout(()=>{if(dbState==='loading'){dbState='slow';renderVList()}},10000);
- ['vehicles','contacts','stays'].forEach(col=>{
-  db.collection(col).onSnapshot(snap=>{
-   DATA[col]=snap.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(a.ts||0)-(b.ts||0));
-   if(col==='vehicles'&&!snap.metadata.fromCache){clearTimeout(tm);dbState='ok'}
-   col==='vehicles'?renderVList():col==='stays'?renderSList():renderContacts();
-  },()=>{if(col==='vehicles'){clearTimeout(tm);dbState='err';renderVList()}});
- });
-})();
 
 /* ================= SHEET / LIGHTBOX ================= */
 function openSheet(html){$('#sheetBody').innerHTML=html;$('#sheet').hidden=false;const x=$('#sheetBody .x');x&&x.focus()}
 function closeSheet(){$('#sheet').hidden=true}
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-$('#lbx').onclick=()=>{$('#lb').hidden=true};$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').hidden=true});
-addEventListener('keydown',e=>{if(e.key==='Escape'){$('#lb').hidden=true;closeSheet();closeModal();$('#confirm').hidden=true}});
+$('#lbx').onclick=()=>{$('#lb').hidden=true};
+$('#lbp').onclick=e=>{e.stopPropagation();openPhoto(PH_IDX-1)};$('#lbn').onclick=e=>{e.stopPropagation();openPhoto(PH_IDX+1)};
+(function(){let sx=null;$('#lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('#lb').addEventListener('touchend',e=>{if(sx==null||!$('#lb').classList.contains('multi'))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)openPhoto(PH_IDX+(dx<0?1:-1));sx=null})})();$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').hidden=true});
+addEventListener('keydown',e=>{if(!$('#lb').hidden&&$('#lb').classList.contains('multi')){if(e.key==='ArrowLeft')openPhoto(PH_IDX-1);if(e.key==='ArrowRight')openPhoto(PH_IDX+1)}if(e.key==='Escape'){$('#lb').hidden=true;closeSheet();closeModal();$('#confirm').hidden=true}});
 
 /* global clicks */
 document.addEventListener('click',async e=>{
@@ -1528,14 +1861,25 @@ document.addEventListener('click',async e=>{
  const dc=e.target.closest('[data-day]');if(dc){depth++;const h='day-'+dc.dataset.day;if(curH()===h)show();else nav(h);return}
  const sel=e.target.closest('[data-sel]');if(sel){const k=sel.dataset.sel;if(e.target.closest('[data-close]'))closeSheet();setTimeout(()=>{MAP&&MAP.select(k)},80);return}
  if(e.target.closest('[data-close]')){closeSheet();if(e.target.closest('.x'))return}
- const g=e.target.closest('[data-g]');if(g){$('#lbimg').src=IMG[g.dataset.g];$('#lb').hidden=false;$('#lbx').focus();return}
- const a=e.target.closest('[data-add]');if(a){openModal(a.dataset.add);return}
- const ed=e.target.closest('[data-ed]');if(ed){openModal(ed.dataset.ed,DATA[ed.dataset.ed].find(x=>x.id===ed.dataset.id));return}
- const dl=e.target.closest('[data-del]');if(dl){delT={col:dl.dataset.del,id:dl.dataset.id};const x=DATA[delT.col].find(y=>y.id===delT.id)||{};$('#cmsg').textContent=x.name||x.from||'';$('#confirm').hidden=false;return}
+ const g=e.target.closest('[data-g]');if(g){$('#lbimg').src=IMG[g.dataset.g];$('#lbcap').textContent='';$('#lb').classList.remove('multi');$('#lb').hidden=false;$('#lbx').focus();return}
+ const z=e.target.closest('[data-zoom]');if(z){$('#lbimg').src=z.dataset.zoom;$('#lbcap').textContent='';$('#lb').classList.remove('multi');$('#lb').hidden=false;return}
+ const ph=e.target.closest('[data-ph]');if(ph){openPhoto(+ph.dataset.ph);return}
+ const cw=e.target.closest('[data-cw]');if(cw){openWinners(cw.dataset.cw);return}
+ const gg=e.target.closest('[data-go]');if(gg){go(gg.dataset.go);return}
+ const as=e.target.closest('[data-asec]');if(as){ADM.sec=as.dataset.asec;ADM.sq='';renderAdmin();return}
+ const asd=e.target.closest('[data-asd]');if(asd){ADM.sd=+asd.dataset.asd;renderAdmin();return}
+ const aa=e.target.closest('[data-aadd]');if(aa){adminAdd(aa.dataset.aadd);return}
+ const ae=e.target.closest('[data-aed]');if(ae){adminEdit(ae.dataset.aed,ae.dataset.uid);return}
+ const ad=e.target.closest('[data-adel]');if(ad){adminDel(ad.dataset.adel,ad.dataset.uid);return}
+ const am=e.target.closest('[data-amv]');if(am){adminMove(am.dataset.amv,+am.dataset.i,+am.dataset.dir);return}
+ const wa=e.target.closest('[data-wadd]');if(wa){winnerForm(wa.dataset.wadd);return}
+ const we=e.target.closest('[data-wed]');if(we){winnerForm(we.dataset.wed,we.dataset.wid);return}
+ const wd=e.target.closest('[data-wdel]');if(wd){adminDel('contests',wd.dataset.wdel,wd.dataset.wid);return}
+ const wp=e.target.closest('[data-wpub]');if(wp){publishContest(wp.dataset.wpub);return}
 });
 
 /* ================= ROUTER ================= */
-const RENDER={home:renderHome,schedule:renderSchedule,venues:renderVenues,map:renderMap,vehicles:renderVehicles,info:renderInfo,gallery:renderGallery,results:renderResults};
+const RENDER={home:renderHome,schedule:renderSchedule,venues:renderVenues,map:renderMap,vehicles:renderVehicles,info:renderInfo,gallery:renderGallery,results:renderResults,notices:renderNotices,contests:renderContests,photos:renderPhotos,media:renderMedia,poster:renderPoster,admin:renderAdmin};
 const built={};
 const TABS=[['home','ഹോം',I.home,'#4a0a24'],['schedule','സമയക്രമം',I.cal,'#c2185b'],['venues','വേദികൾ',I.stage,'#e8590c'],['map','3D മാപ്പ്',I.map3,'#0e9aa0'],['vehicles','വാഹനം',I.auto,'#d68a00']];
 $('#tabs').innerHTML=TABS.map(([k,n,ic,c])=>`<a href="#${k}" data-tab="${k}" style="--c:${c}">${ic}<span>${n}</span></a>`).join('');
