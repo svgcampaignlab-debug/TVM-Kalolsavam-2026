@@ -772,15 +772,18 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(var
 /* ===== photos / media ===== */
 .pgrid{columns:3 220px;column-gap:12px}
 .wpf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.wpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.wpc{margin:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;animation:tileIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*50ms)}
-.wpi{display:block;padding:0;border:0;background:#f4f1f8;cursor:zoom-in;aspect-ratio:3/4}
-.wpi img{width:100%;height:100%;object-fit:cover;display:block}
-.wpc figcaption{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:10px 12px;font-family:var(--ml-d)}
-.wpc figcaption b{font-weight:800;font-size:15px;color:var(--ink,#1a1a2e);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wpc figcaption small{grid-row:2;font-weight:700;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wpc figcaption .btn{grid-row:1/3;grid-column:2}
-@media(max-width:520px){.wpgrid{grid-template-columns:1fr 1fr;gap:10px}.wpc figcaption{padding:8px}.wpc figcaption b{font-size:13.5px}}
+.wpgrid{columns:4 230px;column-gap:16px}
+.wpc{margin:0 0 16px;break-inside:avoid;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh);border-top:5px solid var(--c);position:relative;animation:tileIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*50ms)}
+.wpi{display:block;width:100%;padding:0;border:0;background:#f4f1f8;cursor:zoom-in}
+.wpi img{width:100%;height:auto;display:block}
+.wpn{aspect-ratio:3/4;display:grid;place-items:center;font:800 64px var(--ml-d);color:var(--c);cursor:default}
+.wgr{position:absolute;top:12px;left:10px;padding:5px 11px;border-radius:99px;background:var(--c);color:#fff;font:800 12.5px var(--ml-d);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.wpc figcaption{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;font-family:var(--ml-d)}
+.wpc .wit{font-weight:800;font-size:13.5px;color:var(--c)}
+.wpc .wit em{font-style:normal;margin-left:4px;padding:1px 7px;border-radius:8px;background:var(--c);color:#fff;font-size:11.5px}
+.wpc figcaption b{font-weight:800;font-size:17px;line-height:1.3}
+.wpc figcaption small{font-weight:700;font-size:13px;color:var(--muted)}
+@media(max-width:520px){.wpgrid{columns:2;column-gap:10px}.wpc{margin-bottom:10px}.wpc figcaption{padding:9px 10px 11px}.wpc figcaption b{font-size:15px}.wgr{font-size:11px;padding:4px 8px}}
 .pg{display:block;width:100%;margin:0 0 12px;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#fff;box-shadow:var(--sh);break-inside:avoid;position:relative;transition:transform .3s;animation:tileIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*50ms)}
 .pg:hover{transform:translateY(-4px) rotate(-.5deg)}
 .pg img{width:100%;height:auto;display:block}
@@ -1835,7 +1838,7 @@ const CR={img:null,s:1,min:1,x:0,y:0,rot:0,vw:0,vh:0,pts:new Map(),d0:0,s0:1};
 function crSrc(){if(!CR.rot)return CR.img;const c=document.createElement('canvas');const sw=CR.rot%180?CR.img.height:CR.img.width,sh=CR.rot%180?CR.img.width:CR.img.height;c.width=sw;c.height=sh;const x=c.getContext('2d');x.translate(sw/2,sh/2);x.rotate(CR.rot*Math.PI/180);x.drawImage(CR.img,-CR.img.width/2,-CR.img.height/2);return c}
 let CRS=null;
 function crLayout(){
- const box=document.getElementById('crbox');const F=PM_FR[PM.type];
+ const box=document.getElementById('crbox');const F=CR.fr||PM_FR[PM.type];
  const maxW=Math.min(innerWidth-72,520),maxH=innerHeight-260;let w=maxW,h=w*F.h/F.w;if(h>maxH){h=maxH;w=h*F.w/F.h}
  box.style.width=w+'px';box.style.height=h+'px';const cv=document.getElementById('crcv');cv.width=w*2;cv.height=h*2;cv.style.width=w+'px';cv.style.height=h+'px';
  CR.vw=w;CR.vh=h;CRS=crSrc();CR.min=Math.max(w/CRS.width,h/CRS.height);CR.s=CR.min;CR.x=(w-CRS.width*CR.s)/2;CR.y=(h-CRS.height*CR.s)/2;
@@ -1849,8 +1852,8 @@ function crOpen(file){
   const M=2200,k=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
   CR.img=c;CR.rot=0;document.getElementById('crop').hidden=false;requestAnimationFrame(crLayout)};im.src=fr.result};fr.readAsDataURL(file);
 }
-function crDone(){const F=PM_FR[PM.type];const k=2.4;const out=document.createElement('canvas');out.width=Math.round(F.w*k);out.height=Math.round(F.h*k);const c=out.getContext('2d');c.imageSmoothingQuality='high';
- const f=out.width/CR.vw;c.drawImage(CRS,CR.x*f,CR.y*f,CRS.width*CR.s*f,CRS.height*CR.s*f);PM.photo=out;PM.photoSrc=CR.img;document.getElementById('crop').hidden=true;const r=document.getElementById('pmroot');if(r)pmRender(r);else pmUpdate()}
+function crDone(){const F=CR.fr||PM_FR[PM.type];const k=CR.cb?1:2.4;const out=document.createElement('canvas');out.width=Math.round(F.w*k);out.height=Math.round(F.h*k);const c=out.getContext('2d');c.imageSmoothingQuality='high';
+ const f=out.width/CR.vw;c.drawImage(CRS,CR.x*f,CR.y*f,CRS.width*CR.s*f,CRS.height*CR.s*f);if(CR.cb){const cb=CR.cb;CR.cb=CR.cancel=CR.fr=null;document.getElementById('crop').hidden=true;cb(out);return}PM.photo=out;PM.photoSrc=CR.img;document.getElementById('crop').hidden=true;const r=document.getElementById('pmroot');if(r)pmRender(r);else pmUpdate()}
 function crBind(){
  const cv=document.getElementById('crcv');
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);CR.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(CR.pts.size===2){const [a,b]=[...CR.pts.values()];CR.d0=Math.hypot(a.x-b.x,a.y-b.y);CR.s0=CR.s}});
@@ -1862,7 +1865,7 @@ function crBind(){
  document.getElementById('crz').addEventListener('input',e=>crZoom(CR.min*Math.pow(5,e.target.value/100)));
  document.getElementById('crrot').onclick=()=>{CR.rot=(CR.rot+90)%360;crLayout()};
  document.getElementById('crok').onclick=crDone;
- document.getElementById('crno').onclick=()=>{document.getElementById('crop').hidden=true};
+ document.getElementById('crno').onclick=()=>{document.getElementById('crop').hidden=true;if(CR.cb){const x=CR.cancel;CR.cb=CR.cancel=CR.fr=null;x&&x()}};
  addEventListener('resize',()=>{if(!document.getElementById('crop').hidden)crLayout()});
 }
 /* -------- UI -------- */
@@ -1939,43 +1942,34 @@ function renderContacts(){
 }
 
 /* ================= WINNERS (admin-entered, shown as posters) ================= */
-const WPOS={top:.18,mid:.5,bot:.85};
-function winLoad(src,cors){return new Promise((res,rej)=>{const im=new Image();if(cors)im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=rej;im.src=src})}
-async function winPhoto(o){
- const f=EDIT&&EDIT.files&&EDIT.files.photo;
- if(f){const u=URL.createObjectURL(f);try{return await winLoad(u)}finally{setTimeout(()=>URL.revokeObjectURL(u),3000)}}
- if(!o.photo)throw new Error('ഫോട്ടോ ചേർക്കുക');
- if(/^data:/.test(o.photo))return winLoad(o.photo);
- try{return await winLoad(o.photo+(o.photo.includes('?')?'&':'?')+'cx=1',true)}catch(_){return winLoad(o.photo)}
+function winCrop(k,f,inp){
+ if(k!=='photo')return false;
+ if(!crBound){crBound=true;crBind()}
+ const g=(document.getElementById('f_type')||{}).value==='grp';
+ CR.fr=g?{w:1200,h:900,r:16}:{w:900,h:1200,r:16};
+ CR.cancel=()=>{inp.value=''};
+ CR.cb=c=>{if(!EDIT)return;const d=c.toDataURL('image/jpeg',.92),bin=atob(d.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  EDIT.files[k]=new File([u],'winner.jpg',{type:'image/jpeg'});const pv=$('#pv_'+k);if(pv){pv.src=d;pv.hidden=false}};
+ crOpen(f);return true;
 }
-async function winMake(o){
- const btn=EDIT?$('#msave'):null;if(btn)btn.textContent='പോസ്റ്റർ തയ്യാറാക്കുന്നു…';
- const im=await winPhoto(o);const F=PM_FR[o.type==='grp'?'grp':'ind'];
- const k=2.4,c=document.createElement('canvas');c.width=Math.round(F.w*k);c.height=Math.round(F.h*k);const x=c.getContext('2d');
- const s=Math.max(c.width/im.width,c.height/im.height),w=im.width*s,h=im.height*s,fy=WPOS[o.pos]??WPOS.top;
- x.imageSmoothingQuality='high';x.drawImage(im,(c.width-w)/2,(c.height-h)*fy,w,h);
- const P={type:o.type==='grp'?'grp':'ind',item:o.item,cat:o.cat||'UP',name:o.name,school:o.school,sub:o.sub,grade:o.grade||'1A',photo:c};
- const cv=document.createElement('canvas');await pmDraw(cv,1.25,P);
- let blob;try{blob=await new Promise((r,j)=>{try{cv.toBlob(b=>b?r(b):j(),'image/jpeg',.92)}catch(e){j(e)}})}catch(_){throw new Error('പഴയ ഫോട്ടോ ഉപയോഗിക്കാനായില്ല — ഫോട്ടോ വീണ്ടും തിരഞ്ഞെടുത്ത് സേവ് ചെയ്യുക')}
- if(btn)btn.textContent='പോസ്റ്റർ അപ്‌ലോഡ് ചെയ്യുന്നു…';
- const nm=('winner-'+(o.item||'')+'-'+(o.name||'')).replace(/[\\/:*?"<>|\s]+/g,'-')+'.jpg';
- o.poster=await uploadImage(new File([blob],nm,{type:'image/jpeg'}));
- return o;
-}
+const WGC={'1A':'#e0a800','2A':'#8d99a6','3A':'#c47a3c'};
 const WQ={q:'',cat:''};
 function renderWinnersPage(){
- const all=(ST.winners||[]).filter(w=>w.poster);
+ const all=(ST.winners||[]).filter(w=>w.photo||w.name);
  const q=WQ.q.toLowerCase();
  const L=all.filter(w=>(!WQ.cat||w.cat===WQ.cat)&&(!q||[w.item,w.name,w.school,w.sub].join(' ').toLowerCase().includes(q)));
  const cats=[['','എല്ലാം'],['UP','UP'],['HS','HS'],['HSS','HSS']];
- scr('winners').innerHTML=`${head('#e0137c',I.trophy,'Winners','വിജയികൾ','തിരുവനന്തപുരം റവന്യൂ ജില്ല കലോത്സവത്തിലെ വിജയികൾക്ക് അഭിനന്ദനങ്ങൾ! പോസ്റ്റർ തൊട്ടാൽ വലുതായി കാണാം.')}
+ const card=(w,i)=>{const G=PM_GRADE.find(g=>g[0]===w.grade);const c=WGC[w.grade]||'#7b4bb7';
+  return `<figure class="wpc" style="--c:${c};--i:${Math.min(i,12)}">
+  ${w.photo?`<button type="button" class="wpi" data-zoom="${esc(w.photo)}" aria-label="${esc(w.name)}"><img src="${esc(w.photo)}" alt="${esc(w.name)}" loading="lazy"></button>`:`<div class="wpi wpn">${esc((w.name||'?').charAt(0))}</div>`}
+  ${G?`<span class="wgr">${['1A','2A','3A'].includes(G[0])?['🥇','🥈','🥉'][+G[0][0]-1]+' ':'🎖️ '}${esc(G[1])}</span>`:''}
+  <figcaption>${w.item?`<span class="wit">${esc(w.item)}${w.cat?` <em>${esc(w.cat)}</em>`:''}</span>`:''}<b>${esc(w.name||'')}</b>${w.school?`<small>🏫 ${esc(w.school)}</small>`:''}${w.sub?`<small>📍 ${esc(w.sub)} ഉപജില്ല</small>`:''}</figcaption></figure>`};
+ scr('winners').innerHTML=`${head('#e0137c',I.trophy,'Winners','വിജയികൾ','തിരുവനന്തപുരം റവന്യൂ ജില്ല കലോത്സവത്തിലെ വിജയികൾക്ക് അഭിനന്ദനങ്ങൾ! ഫോട്ടോ തൊട്ടാൽ വലുതായി കാണാം.')}
  ${all.length?`<div class="wpf"><div class="chips">${cats.map(([k,n])=>`<button type="button" class="chip" data-wcat="${k}" aria-pressed="${WQ.cat===k}"><i></i>${n}</button>`).join('')}</div><input class="search" id="wpq" type="search" placeholder="ഇനം, പേര്, സ്കൂൾ, ഉപജില്ല തിരയുക" value="${esc(WQ.q)}"></div>`:''}
- <div class="wpgrid">${L.length?L.map((w,i)=>`<figure class="wpc" style="--i:${Math.min(i,12)}"><button type="button" class="wpi" data-zoom="${esc(w.poster)}" aria-label="${esc(w.name)}"><img src="${esc(w.poster)}" alt="${esc((w.item||'')+' — '+(w.name||''))}" loading="lazy"></button>
-  <figcaption><b>${esc(w.name)}</b><small>${esc(w.item||'')}${w.cat?' · '+esc(w.cat):''}</small><a class="btn ghost sm" href="${esc(w.poster)}" download="${esc(('Kalolsavam-'+(w.item||'')+'-'+(w.name||'')).replace(/\s+/g,'-'))}.jpg" target="_blank" rel="noopener">⬇</a></figcaption></figure>`).join(''):`<div class="empty" style="grid-column:1/-1">${all.length?'ഈ തിരച്ചിലിന് ഫലമില്ല':'വിജയികളുടെ വിവരങ്ങൾ ഉടൻ ചേർക്കും.'}</div>`}</div>`;
+ ${L.length?`<div class="wpgrid">${L.map(card).join('')}</div>`:`<div class="empty">${all.length?'ഈ തിരച്ചിലിന് ഫലമില്ല':'വിജയികളുടെ വിവരങ്ങൾ ഉടൻ ചേർക്കും.'}</div>`}`;
  scr('winners').querySelectorAll('[data-wcat]').forEach(b=>b.onclick=()=>{WQ.cat=b.dataset.wcat;renderWinnersPage()});
  const qi=$('#wpq');if(qi)qi.addEventListener('input',e=>{WQ.q=e.target.value.trim();clearTimeout(qi._t);qi._t=setTimeout(()=>{renderWinnersPage();const n=$('#wpq');n&&(n.focus(),n.setSelectionRange(n.value.length,n.value.length))},300)});
 }
-
 /* ================= ADMIN ================= */
 const ADM={ok:false,pw:'',sec:'notices',sd:30,sq:''};
 try{ADM.ok=sessionStorage.getItem('kx_adm')==='1';ADM.pw=sessionStorage.getItem('kx_pw')||''}catch(_){}
@@ -1985,7 +1979,7 @@ const YN=[['yes','അതെ'],['no','ഇല്ല']];
 const AF={
  notices:{t:'അറിയിപ്പുകൾ',ic:'bell',sum:x=>x.text,sub:x=>(x.on==='no'?'⏸ മറച്ചിരിക്കുന്നു':'▶ സ്ക്രോളിംഗിൽ കാണിക്കുന്നു'),f:[['text','അറിയിപ്പ്','textarea','',1],['link','ലിങ്ക് (ഓപ്ഷണൽ)','url',''],['on','ഹോമിലെ സ്ക്രോളിംഗിൽ കാണിക്കണോ?','select',YN]]},
  contests:{t:'മത്സരങ്ങൾ & വിജയികൾ',ic:'trophy',sum:x=>x.title,sub:x=>`${(CCAT[x.cat]||CCAT.all)[0]} · ${(x.winners||[]).length} വിജയികൾ · ${x.published==='yes'?'ഫലം പ്രസിദ്ധീകരിച്ചു':'ഫലം പ്രസിദ്ധീകരിച്ചിട്ടില്ല'}`,f:[['title','മത്സരത്തിന്റെ പേര്','text','ഉദാ: റീൽസ് മത്സരം',1],['cat','ആർക്ക്','select',Object.entries(CCAT).map(([k,v])=>[k,v[0]])],['desc','വിവരണം','textarea',''],['cover','കവർ ചിത്രം','image',''],['link','വിശദാംശ ലിങ്ക് (ഓപ്ഷണൽ)','url',''],['published','ഫലം പ്രസിദ്ധീകരിക്കണോ?','select',[['no','ഇല്ല'],['yes','അതെ']]],['home','ഹോമിൽ "വിജയികൾ" ബാനർ കാണിക്കണോ?','select',YN]]},
- winners:{t:'വിജയികൾ',ic:'trophy',sum:x=>`${x.item||''} — ${x.name||''}`,sub:x=>[x.cat,(PM_GRADE.find(g=>g[0]===x.grade)||[,''])[1],x.school,x.sub?x.sub+' ഉപജില്ല':''].filter(Boolean).join(' · '),img:x=>x.poster||x.photo,f:[['type','പോസ്റ്റർ തരം','select',[['ind','വ്യക്തിഗത ഇനം (Individual)'],['grp','ഗ്രൂപ്പ് ഇനം (Group)']]],['item','ഇനത്തിന്റെ പേര്','text','ഉദാ: മോഹിനിയാട്ടം',1],['cat','വിഭാഗം','select',[['UP','UP'],['HS','HS'],['HSS','HSS']]],['grade','സ്ഥാനം / ഗ്രേഡ്','select',()=>PM_GRADE.map(x=>[x[0],x[1]])],['name','കുട്ടിയുടെ പേര് / ടീം','text','',1],['school','സ്കൂളിന്റെ പേര്','text','ഉദാ: GGHSS COTTONHILL',1],['sub','ഉപജില്ല','select',()=>PM_SUB.map(s=>[s,s])],['photo','വിജയിയുടെ ഫോട്ടോ','image','',1],['pos','ഫോട്ടോയിൽ കാണിക്കേണ്ട ഭാഗം','select',[['top','മുകൾ ഭാഗം (മുഖം)'],['mid','നടുഭാഗം'],['bot','താഴ്ഭാഗം']]]]},
+ winners:{t:'വിജയികൾ',ic:'trophy',sum:x=>`${x.item||''} — ${x.name||''}`,sub:x=>[x.cat,(PM_GRADE.find(g=>g[0]===x.grade)||[,''])[1],x.school,x.sub?x.sub+' ഉപജില്ല':''].filter(Boolean).join(' · '),img:x=>x.photo,f:[['type','ഇനം തരം (ഫോട്ടോ ക്രോപ്പ് രൂപം)','select',[['ind','വ്യക്തിഗത ഇനം — നീളത്തിലുള്ള ഫോട്ടോ'],['grp','ഗ്രൂപ്പ് ഇനം — വീതിയുള്ള ഫോട്ടോ']]],['item','ഇനത്തിന്റെ പേര്','text','ഉദാ: മോഹിനിയാട്ടം',1],['cat','വിഭാഗം','select',[['UP','UP'],['HS','HS'],['HSS','HSS']]],['grade','സ്ഥാനം / ഗ്രേഡ്','select',()=>PM_GRADE.map(x=>[x[0],x[1]])],['name','കുട്ടിയുടെ പേര് / ടീം','text','',1],['school','സ്കൂളിന്റെ പേര്','text','ഉദാ: GGHSS COTTONHILL',1],['sub','ഉപജില്ല','select',()=>PM_SUB.map(s=>[s,s])],['photo','വിജയിയുടെ ഫോട്ടോ (തിരഞ്ഞെടുത്താൽ ക്രോപ്പ് ചെയ്യാം)','image','',1]]},
  photos:{t:'ഫോട്ടോ ഗ്യാലറി',ic:'camera',sum:x=>x.cap||'ഫോട്ടോ',img:x=>x.url,f:[['url','ഫോട്ടോ','image','',1],['cap','അടിക്കുറിപ്പ്','text','']]},
  media:{t:'മീഡിയ ചാനലുകൾ',ic:'tv',sum:x=>x.name,sub:x=>x.url,f:[['name','ചാനലിന്റെ പേര്','text','',1],['type','തരം','select',Object.entries(MT).map(([k,v])=>[k,v[0]])],['url','ലിങ്ക്','url','https://',1],['desc','ചെറിയ വിവരണം','text','ഉദാ: തത്സമയ സംപ്രേഷണം']]},
  poster:{t:'പോസ്റ്റർ ലിങ്ക്',ic:'img',single:1,key:'settings',f:[['posterUrl','വിജയികളുടെ പോസ്റ്റർ — പോസ്റ്റർ മേക്കർ ലിങ്ക്','url','https://',1]]},
@@ -2042,7 +2036,7 @@ function openForm(title,fields,item,onSave){
   if(t==='image')return `<div class="fld full"><label>${l}${req===1?' *':''}</label><div class="imgf"><img id="pv_${k}" src="${esc(val)}" alt=""${val?'':' hidden'}><div><input type="file" accept="image/*" data-file="${k}"><input id="f_${k}" name="${k}" type="url" placeholder="അല്ലെങ്കിൽ ചിത്രത്തിന്റെ ലിങ്ക്" value="${esc(val)}"></div></div></div>`;
   if(t==='color')return `<div class="fld"><label for="f_${k}">${l}</label><input id="f_${k}" name="${k}" type="color" value="${esc(val||o)}"></div>`;
   return `<div class="fld full"><label for="f_${k}">${l}${req===1?' *':''}</label><input id="f_${k}" name="${k}" type="${t}" placeholder="${esc(o)}" value="${esc(val)}" maxlength="500"${r}${t==='tel'?' inputmode="tel"':''}></div>`}).join('');
- $$('#mfields [data-file]').forEach(inp=>inp.addEventListener('change',()=>{const f=inp.files[0];if(!f)return;const k=inp.dataset.file;EDIT.files[k]=f;const pv=$('#pv_'+k);const fr=new FileReader();fr.onload=()=>{pv.src=fr.result;pv.hidden=false};fr.readAsDataURL(f)}));
+ $$('#mfields [data-file]').forEach(inp=>inp.addEventListener('change',()=>{const f=inp.files[0];if(!f)return;const k=inp.dataset.file;if(EDIT.crop&&EDIT.crop(k,f,inp))return;EDIT.files[k]=f;const pv=$('#pv_'+k);const fr=new FileReader();fr.onload=()=>{pv.src=fr.result;pv.hidden=false};fr.readAsDataURL(f)}));
  $('#merr').hidden=true;$('#modal').hidden=false;
 }
 function closeModal(){$('#modal').hidden=true;EDIT=null}
@@ -2064,11 +2058,11 @@ $('#mform').addEventListener('submit',async e=>{
 });
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('data-se','');document.body.appendChild(t)}t.textContent=m;t.className='show';clearTimeout(t._t);t._t=setTimeout(()=>t.className='',2200)}
 const listOf=sec=>clone(ST[sec]||[]);
-function adminAdd(sec){const F=AF[sec];const init=sec==='schedule'?{d:String(ADM.sd)}:sec==='notices'?{on:'yes'}:sec==='winners'?{type:'ind',cat:'UP',grade:'1A',pos:'top'}:{};openForm('പുതിയത് · '+F.t,F.f,init,async o=>{if(sec==='winners')await winMake(o);const L=listOf(sec);const it=Object.assign({uid:uidGen(),ts:Date.now()},o);if(sec==='venues'){it.id=it.uid}if(sec==='schedule')it.d=+it.d;if(sec==='notices'||sec==='winners')L.unshift(it);else L.push(it);await saveKey(sec,L)})}
+function adminAdd(sec){const F=AF[sec];const init=sec==='schedule'?{d:String(ADM.sd)}:sec==='notices'?{on:'yes'}:sec==='winners'?{type:'ind',cat:'UP',grade:'1A'}:{};openForm('പുതിയത് · '+F.t,F.f,init,async o=>{const L=listOf(sec);const it=Object.assign({uid:uidGen(),ts:Date.now()},o);if(sec==='venues'){it.id=it.uid}if(sec==='schedule')it.d=+it.d;if(sec==='notices'||sec==='winners')L.unshift(it);else L.push(it);await saveKey(sec,L)});if(sec==='winners')EDIT.crop=winCrop}
 function adminEdit(sec,uid){const F=AF[sec];
  if(F.single){const K=F.key||sec;openForm(F.t,F.f,ST[K]||{},async o=>{await saveKey(K,Object.assign({},ST[K]||{},o))});return}
  const L=listOf(sec);const ix=L.findIndex(x=>x.uid===uid);if(ix<0)return;
- openForm('തിരുത്തുക · '+F.t,F.f,L[ix],async o=>{if(sec==='winners')await winMake(o);const M2=listOf(sec);const j=M2.findIndex(x=>x.uid===uid);if(j<0)return;Object.assign(M2[j],o);if(sec==='schedule')M2[j].d=+M2[j].d;await saveKey(sec,M2)})}
+ openForm('തിരുത്തുക · '+F.t,F.f,L[ix],async o=>{const M2=listOf(sec);const j=M2.findIndex(x=>x.uid===uid);if(j<0)return;Object.assign(M2[j],o);if(sec==='schedule')M2[j].d=+M2[j].d;await saveKey(sec,M2)});if(sec==='winners')EDIT.crop=winCrop}
 let DEL=null;
 function adminDel(sec,uid,wid){const L=ST[sec]||[];const x=L.find(y=>y.uid===uid)||{};
  let label=AF[sec].sum(x)||'';if(wid){const w=(x.winners||[]).find(y=>y.uid===wid)||{};label=w.name||''}
