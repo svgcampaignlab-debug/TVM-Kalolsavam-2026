@@ -297,6 +297,26 @@ main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(var
 .day[aria-selected="true"] .dc{background:rgba(255,255,255,.25)}
 .day[aria-selected="true"]::before{background:rgba(255,255,255,.5)}
 .day:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.svt{display:flex;gap:6px;padding:5px;margin:0 0 14px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);width:max-content;max-width:100%}
+.svt button{display:flex;align-items:center;gap:7px;padding:9px 16px;border:0;border-radius:12px;background:none;cursor:pointer;font:800 14px var(--ml-d);color:var(--muted)}
+.svt button svg{width:17px;height:17px}
+.svt button[aria-selected="true"]{background:#c2185b;color:#fff;box-shadow:0 6px 14px rgba(194,24,91,.3)}
+.dvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.dvc{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:14px 16px;border-radius:20px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);box-shadow:var(--sh);cursor:pointer;color:inherit;animation:fadeUp .5s both;animation-delay:calc(var(--i)*40ms);transition:transform .15s,box-shadow .2s}
+.dvc:hover{transform:translateY(-2px);box-shadow:0 14px 28px color-mix(in srgb,var(--c) 22%,transparent)}
+.dvn{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff;font:900 24px var(--en);box-shadow:0 8px 16px color-mix(in srgb,var(--c) 35%,transparent)}
+.dvn svg{width:26px;height:26px}
+.dvt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dvt b{font:800 16.5px/1.3 var(--ml-d)}
+.dvt small{font:600 12.5px var(--en);color:var(--muted)}
+.dvm{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.dvm em{font-style:normal;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--c) 10%,#fff);font:700 12px var(--ml-d);color:color-mix(in srgb,var(--c) 75%,#000)}
+.dvl{margin-top:6px;font:700 13px var(--ml-d);color:var(--c);display:flex;align-items:center;gap:6px}
+.dvl i{width:8px;height:8px;border-radius:50%;background:#e53935;box-shadow:0 0 0 0 rgba(229,57,53,.6);animation:pulseDot 1.6s infinite}
+@keyframes pulseDot{70%{box-shadow:0 0 0 8px rgba(229,57,53,0)}100%{box-shadow:0 0 0 0 rgba(229,57,53,0)}}
+.dvc .ch{font-size:24px;color:var(--c);font-weight:800}
+.sbd{margin:6px 0 0;font:700 14px var(--ml-d);opacity:.92}
+@media(max-width:520px){.dvg{grid-template-columns:1fr}.dvc{grid-template-columns:44px minmax(0,1fr) auto;gap:11px;padding:12px}.dvn{width:44px;height:44px;font-size:20px;border-radius:13px}.svt{width:100%}.svt button{flex:1;justify-content:center;padding:9px 8px;font-size:13px}}
 .dayhero{position:relative;margin:18px 0 14px;padding:18px 20px;border-radius:24px;color:#fff;overflow:hidden;background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 60%,#0a1440));box-shadow:0 16px 34px color-mix(in srgb,var(--c) 35%,transparent);display:flex;align-items:center;gap:18px;scroll-margin-top:calc(var(--topH) + 20px)}
 .dayhero .big{font-family:var(--en);font-weight:900;font-size:clamp(46px,7vw,74px);line-height:.9;text-shadow:0 4px 0 rgba(0,0,0,.18)}
 .dayhero h3{margin:0;font-family:var(--ml-d);font-weight:800;font-size:clamp(19px,2.4vw,26px)}
@@ -1407,17 +1427,19 @@ function openToday(){
 setInterval(tick,1000);
 
 /* ----- SCHEDULE ----- */
-let curDay=TODAY||30,mf='ALL',lf='ALL',sq='';
+let curDay=TODAY||30,mf='ALL',lf='ALL',sq='',sview='time';
 function renderSchedule(){
  scr('schedule').innerHTML=`${head('#c2185b',I.cal,'Programme','മത്സര സമയക്രമം','ദിവസത്തിൽ തൊട്ടാൽ ആ ദിവസത്തെ പരിപാടികൾ; ഓരോ ഇനത്തിലും തൊട്ടാൽ വിശദാംശം.')}
  <div class="days" role="tablist">${DAYS.map(([d,w,e,c])=>`<button class="day" role="tab" data-d="${d}" style="--c:${c}" aria-selected="false"><span class="dn">${dEN(d)} · ${e}</span><span class="dd">${d}</span><span class="dw">${d===30?'നവം':'ഡിസം'} · ${w}</span><span class="dc">${ITEMS.filter(x=>x.d===d).length} ഇനം</span></button>`).join('')}</div>
  <div class="dayhero" id="dayhero"></div>
- <div class="tools"><div class="chips" id="mchips">${[['ALL','എല്ലാ ഇനങ്ങളും','#16203f'],...CATK.map(k=>[k,M[k].n,M[k].c])].map(([k,n,c])=>`<button class="chip" data-m="${k}" style="--c:${c}" aria-pressed="${k===mf}"><i></i>${n}</button>`).join('')}</div>
+ <div class="svt" id="svt" role="tablist"><button type="button" role="tab" data-sv="venue">${I.stage}വേദികൾ അനുസരിച്ച്</button><button type="button" role="tab" data-sv="time">${I.clock}സമയം അനുസരിച്ച്</button></div>
+ <div class="tools" id="stools"><div class="chips" id="mchips">${[['ALL','എല്ലാ ഇനങ്ങളും','#16203f'],...CATK.map(k=>[k,M[k].n,M[k].c])].map(([k,n,c])=>`<button class="chip" data-m="${k}" style="--c:${c}" aria-pressed="${k===mf}"><i></i>${n}</button>`).join('')}</div>
  <div class="chips lvf" id="lchips">${[['ALL','എല്ലാ വിഭാഗവും'],['UP','UP'],['HS','HS'],['HSS','HSS'],['AR','അറബിക് കലോത്സവം'],['SK','സംസ്കൃതോത്സവം']].map(([k,n])=>`<button class="chip" data-l="${k}" style="--c:#9b1b3f" aria-pressed="${k===lf}"><i></i>${n}</button>`).join('')}</div>
  <input class="search" id="sq" type="search" placeholder="ഇനം തിരയുക… ഉദാ: ഭരതനാട്യം" aria-label="ഇനം തിരയുക" value="${esc(sq)}"></div>
  <div class="tl" id="tl"></div>
  <p class="note">പ്രോഗ്രാം കമ്മിറ്റി പ്രസിദ്ധീകരിച്ച മത്സര സമയക്രമം അനുസരിച്ച്. സമയത്തിലും വേദിയിലും മാറ്റം വരുത്താൻ പ്രോഗ്രാം കമ്മിറ്റിക്ക് അധികാരമുണ്ട് · കൺവീനർ <a href="tel:9496278422">94962 78422</a></p>`;
  $('#sq').addEventListener('input',e=>{sq=e.target.value.trim();renderDay()});
+ $('#svt').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;sview=b.dataset.sv;renderDay()});
  scr('schedule').querySelector('.days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;setDay(+b.dataset.d,true)});
  $('#mchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;mf=b.dataset.m;$$('#mchips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderDay()});
  $('#lchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;lf=b.dataset.l;$$('#lchips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderDay()});
@@ -1436,10 +1458,35 @@ function renderDay(){
  const dh=$('#dayhero');dh.style.setProperty('--c',D[3]);
  const venues=[...new Set(all.map(x=>x.v))].length;
  dh.innerHTML=`<span class="big">${curDay}</span><div><h3>2026 ${dML(curDay)} · ${D[1]}</h3><p>${D[4]} · ${all.length} ഇനങ്ങൾ · ${venues} വേദികൾ${curDay===TODAY?' · ഇന്ന്':''}</p></div>`;
+ $$('#svt [data-sv]').forEach(b=>b.setAttribute('aria-selected',b.dataset.sv===sview));$('#stools').hidden=sview==='venue';
+ if(sview==='venue'){renderDayVenues(all,D);return}
  const groups={};L.forEach(x=>{const k=tval(x.t);(groups[k]=groups[k]||[]).push(x)});
  const keys=Object.keys(groups).map(Number).sort((a,b)=>a-b);
  let i=0;
  $('#tl').innerHTML=keys.length?keys.map(k=>{const g=groups[k];return `<div class="tg" style="--c:${D[3]}"><div class="tm">${I.clock}<b>${g[0].t}</b><small>${g.length} ഇനം</small></div><div class="its">${g.map(x=>itemBtn(x,i++)).join('')}</div></div>`}).join(''):'<div class="empty">ഈ തിരച്ചിലിന് ഇനങ്ങളില്ല</div>';
+}
+function renderDayVenues(all,D){
+ const T=todayKey(),hm=istNow().hm,live=T===curDay;
+ const vs=V.filter(v=>all.some(x=>x.v===v.id));
+ $('#tl').innerHTML=vs.length?`<div class="dvg">${vs.map((v,i)=>{const its=all.filter(x=>x.v===v.id).sort((a,b)=>tval(a.t)-tval(b.t));
+  const rooms=v.id==='rv'?[...new Set(its.map(x=>x.sub))].length:0;const nw=live?nowAt(v.id,curDay,hm):null;
+  return `<button type="button" class="dvc" data-vday="${v.id}" style="--c:${v.c};--i:${Math.min(i,14)}">
+   <span class="dvn">${v.no==='★'?I.stage:v.no}</span>
+   <span class="dvt"><b>${v.n}</b><small>${v.bl}</small>
+    <span class="dvm"><em>🏆 ${its.length} ഇനം</em>${rooms?`<em>🚪 ${rooms} റൂം</em>`:''}<em>🕘 ${its[0].t}${its.length>1&&its[its.length-1].t!==its[0].t?' – '+its[its.length-1].t:''}</em></span>
+    ${nw&&(nw.cur||nw.nx)?`<span class="dvl">${nw.cur?`<i></i>ഇപ്പോൾ: ${esc(nw.cur.n)}`:`അടുത്തത് ${nw.nx.t}: ${esc(nw.nx.n)}`}</span>`:''}</span>
+   <span class="ch">›</span></button>`}).join('')}</div>`:'<div class="empty">ഈ ദിവസം പരിപാടികളില്ല</div>';
+}
+function openVenueDay(id,d){
+ const v=VB[id],D=DB_[d];if(!v||!D)return;
+ const its=ITEMS.filter(x=>x.v===id&&x.d===d).sort((a,b)=>tval(a.t)-tval(b.t));
+ let body;
+ if(id==='rv'){const subs=[...new Set(ITEMS.filter(x=>x.v===id&&x.d===d).map(x=>x.sub))];body=subs.map(sb=>{const g=its.filter(x=>x.sub===sb);return `<h4>🚪 ${esc(sb||'—')} <em>${g.length}</em></h4>${g.map(itemBtn).join('')}`}).join('')}
+ else body=(its.length&&its[0].sub&&its.every(x=>x.sub===its[0].sub)?`<h4>${esc(its[0].sub)}</h4>`:'')+its.map(itemBtn).join('');
+ openSheet(`<button class="x" data-close aria-label="അടയ്ക്കുക">✕</button><div class="hd"></div>
+ <div class="sbanner" style="--c:${v.c}"><span class="mchip"><i>${I.stage}</i>${v.no!=='★'?'വേദി '+v.no:'രചനാ വേദി'} · ${v.bl}</span><h3>${v.n}</h3><p class="sbd">📅 2026 ${dML(d)} · ${D[1]} · ${its.length} ഇനങ്ങൾ</p></div>
+ <div class="tsec">${body||'<div class="empty">പരിപാടികളില്ല</div>'}</div>
+ <div class="acts" style="margin-top:12px"><a class="btn pri" style="--c:${v.c}" href="${mapsDir(v.q)}" target="_blank" rel="noopener">${I.nav}വഴി കാണുക</a><a class="btn ghost" href="#map" data-sel="${v.id}" data-close>${I.cube}3D മാപ്പിൽ</a><button type="button" class="btn ghost" data-vp="${v.id}">${I.cal}എല്ലാ ദിവസവും</button></div>`);
 }
 function openItem(id){
  const x=ITEMS[id];if(!x)return;const m=M[x.m],v=VB[x.v],D=DB_[x.d];
@@ -2094,7 +2141,8 @@ document.addEventListener('click',async e=>{
  const cdb=e.target.closest('#cd');if(cdb){const g=cdb.dataset.go;if(g==='today')openToday();else if(g)go(g);return}
  const vp=e.target.closest('[data-vp]');if(vp){openVenue(vp.dataset.vp);return}
  const it=e.target.closest('[data-it]');if(it){closeSheet();openItem(+it.dataset.it);return}
- const dc=e.target.closest('[data-day]');if(dc){depth++;const h='day-'+dc.dataset.day;if(curH()===h)show();else nav(h);return}
+ const vd=e.target.closest('[data-vday]');if(vd){openVenueDay(vd.dataset.vday,curDay);return}
+ const dc=e.target.closest('[data-day]');if(dc){sview='venue';if(built.schedule&&cur==='schedule')renderDay();depth++;const h='day-'+dc.dataset.day;if(curH()===h)show();else nav(h);return}
  const sel=e.target.closest('[data-sel]');if(sel){const k=sel.dataset.sel;if(e.target.closest('[data-close]'))closeSheet();setTimeout(()=>{MAP&&MAP.select(k)},80);return}
  if(e.target.closest('[data-close]')){closeSheet();if(e.target.closest('.x'))return}
  const g=e.target.closest('[data-g]');if(g){$('#lbimg').src=IMG[g.dataset.g];$('#lbcap').textContent='';$('#lb').classList.remove('multi');$('#lb').hidden=false;$('#lbx').focus();return}
@@ -2133,7 +2181,8 @@ function show(){
  $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===s));
  const S_=SCR[s];$('#appTitle').innerHTML=S_.t;$('#appSub').textContent=S_.s;
  $('#backBtn').hidden=s==='home';
- if(s==='schedule'&&day){if(day!==curDay)setDay(day,false);setTimeout(()=>$('#dayhero').scrollIntoView({behavior:prev===s?'smooth':'auto',block:'start'}),prev===s?0:80)}
+ if(s==='schedule'&&!day&&prev!=='schedule'&&sview!=='time'){sview='time';renderDay()}
+ if(s==='schedule'&&day){if(day!==curDay)setDay(day,false);else renderDay();setTimeout(()=>$('#dayhero').scrollIntoView({behavior:prev===s?'smooth':'auto',block:'start'}),prev===s?0:80)}
  else if(prev!==s)scrollTo({top:0,behavior:'auto'});
  if(s==='results')startR();else stopR();
  if(s==='home'){cdMode=null;tick();requestAnimationFrame(fitTitle);setTimeout(fitTitle,400)}
